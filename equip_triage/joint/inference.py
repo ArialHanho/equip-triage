@@ -23,6 +23,28 @@ def route(states, domains, confidence, threshold, issues):
 def load_model(path, device="cpu"):
     path = Path(path)
     obj = torch.load(path, map_location="cpu", weights_only=True)
+    from .reader import READER_VERSION, ReaderEvidence, make_reader
+    if obj.get("format") == READER_VERSION:
+        reader = make_reader(obj['reader_spec'], path.parent/'public-tokenizer', initialize_public=False)
+        model = ReaderEvidence(reader)
+        model.load_state_dict(obj['model'], strict=True)
+        return model.to(device).eval(), obj['threshold']
+    from .ensemble import CONSENSUS_VERSION, ENSEMBLE_VERSION, ConsensusEnsemble, ProbabilityEnsemble
+    if obj.get("format") in (ENSEMBLE_VERSION,CONSENSUS_VERSION):
+        members = []
+        for item in obj["members"]:
+            if item.get('format') == READER_VERSION:
+                member = ReaderEvidence(make_reader(item['reader_spec'],initialize_public=False))
+                member.load_state_dict(item['model'],strict=True)
+                members.append(member)
+                continue
+            if not item["config"]["mode"].startswith("witness"):
+                raise ValueError("Evidence ensemble members must be Witness models")
+            member = JointEncoder(**item["config"])
+            member.load_state_dict(item["model"], strict=True)
+            members.append(member)
+        ensemble=ConsensusEnsemble if obj['format']==CONSENSUS_VERSION else ProbabilityEnsemble
+        return ensemble(members).to(device).eval(), obj["threshold"]
     if obj.get("format") != VERSION:
         raise ValueError("Incompatible joint checkpoint")
     config = obj["config"]
@@ -120,6 +142,17 @@ def predict(model, packet, threshold=0.5):
                 "evidence": evidence,
             }
         )
+        if "channel" in out:
+            candidates[-1]["witness"] = {
+                name: {label: float(p) for label, p in zip(names, out[key][0, j])}
+                for name, key, names in (
+                    ("referenced_channel", "channel", ("a", "b", "unknown")),
+                    ("memo_claim", "claim", ("above", "within", "unknown")),
+                    ("log_observation", "observed", ("above", "within", "unknown")),
+                )
+            }
+        if 'consensus' in out:
+            candidates[-1]['readers_agree']=bool(out['consensus'][0,j])
     direct = int(out["direct"][0].argmax())
     return {
         **report,

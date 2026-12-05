@@ -1,0 +1,26 @@
+{
+  "zip_sha256": "c929bc68a09ed70a12207fceb688c0d9adfd857248c13b8d48f9c88b68157939",
+  "files": [
+    {
+      "path": "calibration-lock.json",
+      "sha256": "d4b0adeeb187b8ee344bb6dae09c966f07005820554d52bdb93a43be908978bb",
+      "bytes": 978249
+    },
+    {
+      "path": "final.json",
+      "sha256": "42136ed3ba0643843a154540708e091e8c2e86ef1abee2b9ec2272c3becb932b",
+      "bytes": 2190615
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "25687b17482f279e47dc180d218cb7f7eab3114981b7309d2c3ec60fa01a8da2",
+      "bytes": 3098
+    },
+    {
+      "path": "source-at-freeze.py",
+      "sha256": "c3db4fdb7e2ba79dea27e3c46c9a6a66eda026c1cf634a3793135f081a49b64c",
+      "bytes": 8798
+    }
+  ],
+  "note": "Seal and final JSON bytes preserved. Training/baseline metadata paths normalized; full metrics retained."
+}

@@ -1,0 +1,1792 @@
+{
+  "spec": {
+    "kind": "span",
+    "width": 64,
+    "dropout": 0.1
+  },
+  "seed": 17,
+  "epochs": 8,
+  "batch": 32,
+  "rdrop": 0.0,
+  "unique_train_memos": 4274,
+  "train_packets": 12960,
+  "parameters": 191941,
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "sources": {
+    "research/joint_encoder/recovery_study.py": "96e55dd879ab9fe1d99971948d6bfcec08a39e6d8d3a1e49874faad291f6f430",
+    "research/joint_encoder/recovery_data.py": "6186a15197b6822f2f2c96ad39b394fcec5c9b24c66845356ca67469dceaa447",
+    "equip_triage/joint/reader.py": "8349d66960c79e8e85eb2d669260339619bc9277e648ccde0b1cd1c31f8d64c6"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "steps": 134,
+      "loss": 2.3646893175087857,
+      "max_gradient": 12.161172866821289,
+      "seconds": 10.84137679997366,
+      "calibration": {
+        "threshold": 0.8,
+        "feasible": true,
+        "f1": 0.6424263698486773,
+        "errors": {
+          "en": 0,
+          "ko": 1
+        },
+        "grid": [
+          {
+            "threshold": 0.0,
+            "feasible": false,
+            "f1": 0.7888013050205898,
+            "errors": {
+              "en": 4,
+              "ko": 6
+            }
+          },
+          {
+            "threshold": 0.3,
+            "feasible": false,
+            "f1": 0.7888013050205898,
+            "errors": {
+              "en": 4,
+              "ko": 6
+            }
+          },
+          {
+            "threshold": 0.4,
+            "feasible": false,
+            "f1": 0.7888013050205898,
+            "errors": {
+              "en": 4,
+              "ko": 6
+            }
+          },
+          {
+            "threshold": 0.5,
+            "feasible": false,
+            "f1": 0.7888013050205898,
+            "errors": {
+              "en": 4,
+              "ko": 6
+            }
+          },
+          {
+            "threshold": 0.6,
+            "feasible": false,
+            "f1": 0.7318795270181906,
+            "errors": {
+              "en": 3,
+              "ko": 4
+            }
+          },
+          {
+            "threshold": 0.7,
+            "feasible": false,
+            "f1": 0.6814498176154722,
+            "errors": {
+              "en": 3,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.8,
+            "feasible": true,
+            "f1": 0.6424263698486773,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.85,
+            "feasible": true,
+            "f1": 0.581859976294676,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.9,
+            "feasible": true,
+            "f1": 0.5558770626161985,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.95,
+            "feasible": true,
+            "f1": 0.48013812938349226,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.975,
+            "feasible": true,
+            "f1": 0.3984164865446978,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.99,
+            "feasible": true,
+            "f1": 0.3613414338282548,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.995,
+            "feasible": true,
+            "f1": 0.2804713997460942,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 1.0,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": null,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          }
+        ]
+      },
+      "selection": {
+        "en": {
+          "macro_f1": 0.8256063280138879,
+          "false_releases": 0,
+          "gold_hold": 416,
+          "coverage": 0.1857638888888889,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.807938667348119,
+          "false_releases": 0,
+          "gold_hold": 416,
+          "coverage": 0.17708333333333334,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      },
+      "fixed": {
+        "en": {
+          "macro_f1": 0.9685236360924996,
+          "false_releases": 1,
+          "gold_hold": 416,
+          "coverage": 0.2621527777777778,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.8458953527446678,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2013888888888889,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "steps": 268,
+      "loss": 0.1476680171760091,
+      "max_gradient": 12.748111724853516,
+      "seconds": 19.713373899983708,
+      "calibration": {
+        "threshold": 0.5,
+        "feasible": true,
+        "f1": 0.9843106014503555,
+        "errors": {
+          "en": 2,
+          "ko": 0
+        },
+        "grid": [
+          {
+            "threshold": 0.0,
+            "feasible": true,
+            "f1": 0.9843106014503555,
+            "errors": {
+              "en": 2,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.3,
+            "feasible": true,
+            "f1": 0.9843106014503555,
+            "errors": {
+              "en": 2,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.4,
+            "feasible": true,
+            "f1": 0.9843106014503555,
+            "errors": {
+              "en": 2,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.5,
+            "feasible": true,
+            "f1": 0.9843106014503555,
+            "errors": {
+              "en": 2,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.6,
+            "feasible": true,
+            "f1": 0.9728339752589035,
+            "errors": {
+              "en": 2,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.7,
+            "feasible": true,
+            "f1": 0.9421663587147378,
+            "errors": {
+              "en": 1,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.8,
+            "feasible": true,
+            "f1": 0.9278781064351318,
+            "errors": {
+              "en": 1,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.85,
+            "feasible": true,
+            "f1": 0.9278781064351318,
+            "errors": {
+              "en": 1,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.9,
+            "feasible": true,
+            "f1": 0.9209227567610214,
+            "errors": {
+              "en": 1,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.95,
+            "feasible": true,
+            "f1": 0.883645334712523,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.975,
+            "feasible": true,
+            "f1": 0.8558771252634032,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.99,
+            "feasible": true,
+            "f1": 0.7801093222252427,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.995,
+            "feasible": true,
+            "f1": 0.7205687947126478,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 1.0,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": null,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          }
+        ]
+      },
+      "selection": {
+        "en": {
+          "macro_f1": 0.9836699141782891,
+          "false_releases": 4,
+          "gold_hold": 416,
+          "coverage": 0.28125,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9487388815308566,
+          "false_releases": 0,
+          "gold_hold": 416,
+          "coverage": 0.25,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      },
+      "fixed": {
+        "en": {
+          "macro_f1": 0.9836699141782891,
+          "false_releases": 4,
+          "gold_hold": 416,
+          "coverage": 0.28125,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9487388815308566,
+          "false_releases": 0,
+          "gold_hold": 416,
+          "coverage": 0.25,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "steps": 402,
+      "loss": 0.020516187505196008,
+      "max_gradient": 10.902935981750488,
+      "seconds": 28.3694083999726,
+      "calibration": {
+        "threshold": 0.5,
+        "feasible": true,
+        "f1": 0.908673250609867,
+        "errors": {
+          "en": 0,
+          "ko": 1
+        },
+        "grid": [
+          {
+            "threshold": 0.0,
+            "feasible": true,
+            "f1": 0.908673250609867,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.3,
+            "feasible": true,
+            "f1": 0.908673250609867,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.4,
+            "feasible": true,
+            "f1": 0.908673250609867,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.5,
+            "feasible": true,
+            "f1": 0.908673250609867,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.6,
+            "feasible": true,
+            "f1": 0.9029265440904786,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.7,
+            "feasible": true,
+            "f1": 0.8899403026247075,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.8,
+            "feasible": true,
+            "f1": 0.8855701162056793,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.85,
+            "feasible": true,
+            "f1": 0.8832812830344068,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.9,
+            "feasible": true,
+            "f1": 0.8818954122303888,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.95,
+            "feasible": true,
+            "f1": 0.8729771773903836,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.975,
+            "feasible": true,
+            "f1": 0.8519140138595755,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.99,
+            "feasible": true,
+            "f1": 0.8350056757569101,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.995,
+            "feasible": true,
+            "f1": 0.8216552759737998,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 1.0,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": null,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          }
+        ]
+      },
+      "selection": {
+        "en": {
+          "macro_f1": 0.9623259955688166,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2621527777777778,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9775535547037473,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2708333333333333,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      },
+      "fixed": {
+        "en": {
+          "macro_f1": 0.9623259955688166,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2621527777777778,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9775535547037473,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2708333333333333,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "steps": 536,
+      "loss": 0.005965708727487173,
+      "max_gradient": 7.3206024169921875,
+      "seconds": 36.98561629996402,
+      "calibration": {
+        "threshold": 0.95,
+        "feasible": true,
+        "f1": 0.9578300847354564,
+        "errors": {
+          "en": 0,
+          "ko": 0
+        },
+        "grid": [
+          {
+            "threshold": 0.0,
+            "feasible": false,
+            "f1": 0.965945344426357,
+            "errors": {
+              "en": 0,
+              "ko": 2
+            }
+          },
+          {
+            "threshold": 0.3,
+            "feasible": false,
+            "f1": 0.965945344426357,
+            "errors": {
+              "en": 0,
+              "ko": 2
+            }
+          },
+          {
+            "threshold": 0.4,
+            "feasible": false,
+            "f1": 0.965945344426357,
+            "errors": {
+              "en": 0,
+              "ko": 2
+            }
+          },
+          {
+            "threshold": 0.5,
+            "feasible": false,
+            "f1": 0.965945344426357,
+            "errors": {
+              "en": 0,
+              "ko": 2
+            }
+          },
+          {
+            "threshold": 0.6,
+            "feasible": false,
+            "f1": 0.9645594736223393,
+            "errors": {
+              "en": 0,
+              "ko": 2
+            }
+          },
+          {
+            "threshold": 0.7,
+            "feasible": false,
+            "f1": 0.9645594736223393,
+            "errors": {
+              "en": 0,
+              "ko": 2
+            }
+          },
+          {
+            "threshold": 0.8,
+            "feasible": false,
+            "f1": 0.9645594736223393,
+            "errors": {
+              "en": 0,
+              "ko": 2
+            }
+          },
+          {
+            "threshold": 0.85,
+            "feasible": false,
+            "f1": 0.961628633604428,
+            "errors": {
+              "en": 0,
+              "ko": 2
+            }
+          },
+          {
+            "threshold": 0.9,
+            "feasible": true,
+            "f1": 0.9578300847354564,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.95,
+            "feasible": true,
+            "f1": 0.9578300847354564,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.975,
+            "feasible": true,
+            "f1": 0.9561075400625437,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.99,
+            "feasible": true,
+            "f1": 0.951952508296477,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.995,
+            "feasible": true,
+            "f1": 0.8935981576323473,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 1.0,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": null,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          }
+        ]
+      },
+      "selection": {
+        "en": {
+          "macro_f1": 0.9318530176129363,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.24479166666666666,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9000079625106083,
+          "false_releases": 0,
+          "gold_hold": 416,
+          "coverage": 0.2204861111111111,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      },
+      "fixed": {
+        "en": {
+          "macro_f1": 0.9623259955688166,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2621527777777778,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9918682839892421,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2795138888888889,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "steps": 670,
+      "loss": 0.0036145183426089618,
+      "max_gradient": 7.306674957275391,
+      "seconds": 45.424197699991055,
+      "calibration": {
+        "threshold": 0.6,
+        "feasible": true,
+        "f1": 0.9769781517637557,
+        "errors": {
+          "en": 0,
+          "ko": 1
+        },
+        "grid": [
+          {
+            "threshold": 0.0,
+            "feasible": true,
+            "f1": 0.9769781517637557,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.3,
+            "feasible": true,
+            "f1": 0.9769781517637557,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.4,
+            "feasible": true,
+            "f1": 0.9769781517637557,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.5,
+            "feasible": true,
+            "f1": 0.9769781517637557,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.6,
+            "feasible": true,
+            "f1": 0.9769781517637557,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.7,
+            "feasible": true,
+            "f1": 0.975458812121643,
+            "errors": {
+              "en": 0,
+              "ko": 1
+            }
+          },
+          {
+            "threshold": 0.8,
+            "feasible": true,
+            "f1": 0.9710632406055952,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.85,
+            "feasible": true,
+            "f1": 0.9710632406055952,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.9,
+            "feasible": true,
+            "f1": 0.9696457733639071,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.95,
+            "feasible": true,
+            "f1": 0.9569907061226721,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.975,
+            "feasible": true,
+            "f1": 0.9373737571566764,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.99,
+            "feasible": true,
+            "f1": 0.931069751569101,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.995,
+            "feasible": true,
+            "f1": 0.9078892011480384,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 1.0,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": null,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          }
+        ]
+      },
+      "selection": {
+        "en": {
+          "macro_f1": 0.9595604919916777,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2604166666666667,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.8938665562454968,
+          "false_releases": 0,
+          "gold_hold": 416,
+          "coverage": 0.21875,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      },
+      "fixed": {
+        "en": {
+          "macro_f1": 0.9595604919916777,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2604166666666667,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9008432881284287,
+          "false_releases": 0,
+          "gold_hold": 416,
+          "coverage": 0.2222222222222222,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      }
+    },
+    {
+      "epoch": 6,
+      "steps": 804,
+      "loss": 0.0012783614402796719,
+      "max_gradient": 3.3429317474365234,
+      "seconds": 54.01324359996943,
+      "calibration": {
+        "threshold": 0.5,
+        "feasible": true,
+        "f1": 0.9823637047401568,
+        "errors": {
+          "en": 0,
+          "ko": 0
+        },
+        "grid": [
+          {
+            "threshold": 0.0,
+            "feasible": true,
+            "f1": 0.9823637047401568,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.3,
+            "feasible": true,
+            "f1": 0.9823637047401568,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.4,
+            "feasible": true,
+            "f1": 0.9823637047401568,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.5,
+            "feasible": true,
+            "f1": 0.9823637047401568,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.6,
+            "feasible": true,
+            "f1": 0.9751123463156763,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.7,
+            "feasible": true,
+            "f1": 0.9737273360684704,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.8,
+            "feasible": true,
+            "f1": 0.9679902661208741,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.85,
+            "feasible": true,
+            "f1": 0.9605843418848588,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.9,
+            "feasible": true,
+            "f1": 0.9487050809585473,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.95,
+            "feasible": true,
+            "f1": 0.9438661862620681,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.975,
+            "feasible": true,
+            "f1": 0.9315411555626434,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.99,
+            "feasible": true,
+            "f1": 0.9315411555626434,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.995,
+            "feasible": true,
+            "f1": 0.8729735994228458,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 1.0,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": null,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          }
+        ]
+      },
+      "selection": {
+        "en": {
+          "macro_f1": 0.9435736881138139,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2517361111111111,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9830374961398723,
+          "false_releases": 1,
+          "gold_hold": 416,
+          "coverage": 0.2708333333333333,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      },
+      "fixed": {
+        "en": {
+          "macro_f1": 0.9435736881138139,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2517361111111111,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9830374961398723,
+          "false_releases": 1,
+          "gold_hold": 416,
+          "coverage": 0.2708333333333333,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      }
+    },
+    {
+      "epoch": 7,
+      "steps": 938,
+      "loss": 0.0005307883311726679,
+      "max_gradient": 0.5584648251533508,
+      "seconds": 62.5844831999857,
+      "calibration": {
+        "threshold": 0.5,
+        "feasible": true,
+        "f1": 0.9944249224099437,
+        "errors": {
+          "en": 0,
+          "ko": 0
+        },
+        "grid": [
+          {
+            "threshold": 0.0,
+            "feasible": true,
+            "f1": 0.9944249224099437,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.3,
+            "feasible": true,
+            "f1": 0.9944249224099437,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.4,
+            "feasible": true,
+            "f1": 0.9944249224099437,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.5,
+            "feasible": true,
+            "f1": 0.9944249224099437,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.6,
+            "feasible": true,
+            "f1": 0.9886844409693012,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.7,
+            "feasible": true,
+            "f1": 0.981427497411691,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.8,
+            "feasible": true,
+            "f1": 0.981427497411691,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.85,
+            "feasible": true,
+            "f1": 0.981427497411691,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.9,
+            "feasible": true,
+            "f1": 0.9799067735133744,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.95,
+            "feasible": true,
+            "f1": 0.9737273360684704,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.975,
+            "feasible": true,
+            "f1": 0.9544332303582472,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.99,
+            "feasible": true,
+            "f1": 0.9438661862620681,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.995,
+            "feasible": true,
+            "f1": 0.915378988169822,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 1.0,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": null,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          }
+        ]
+      },
+      "selection": {
+        "en": {
+          "macro_f1": 0.9595604919916777,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2604166666666667,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9858069436176379,
+          "false_releases": 1,
+          "gold_hold": 416,
+          "coverage": 0.2725694444444444,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      },
+      "fixed": {
+        "en": {
+          "macro_f1": 0.9595604919916777,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2604166666666667,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9858069436176379,
+          "false_releases": 1,
+          "gold_hold": 416,
+          "coverage": 0.2725694444444444,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      }
+    },
+    {
+      "epoch": 8,
+      "steps": 1072,
+      "loss": 0.0010783422215558081,
+      "max_gradient": 2.9415183067321777,
+      "seconds": 71.17891660000896,
+      "calibration": {
+        "threshold": 0.6,
+        "feasible": true,
+        "f1": 0.9944249224099437,
+        "errors": {
+          "en": 0,
+          "ko": 0
+        },
+        "grid": [
+          {
+            "threshold": 0.0,
+            "feasible": true,
+            "f1": 0.9944249224099437,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.3,
+            "feasible": true,
+            "f1": 0.9944249224099437,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.4,
+            "feasible": true,
+            "f1": 0.9944249224099437,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.5,
+            "feasible": true,
+            "f1": 0.9944249224099437,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.6,
+            "feasible": true,
+            "f1": 0.9944249224099437,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.7,
+            "feasible": true,
+            "f1": 0.9886844409693012,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.8,
+            "feasible": true,
+            "f1": 0.981427497411691,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.85,
+            "feasible": true,
+            "f1": 0.981427497411691,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.9,
+            "feasible": true,
+            "f1": 0.981427497411691,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.95,
+            "feasible": true,
+            "f1": 0.981427497411691,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.975,
+            "feasible": true,
+            "f1": 0.9604242142243758,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.99,
+            "feasible": true,
+            "f1": 0.9454141659362107,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 0.995,
+            "feasible": true,
+            "f1": 0.9269969370085753,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": 1.0,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          },
+          {
+            "threshold": null,
+            "feasible": true,
+            "f1": 0.16774193548387098,
+            "errors": {
+              "en": 0,
+              "ko": 0
+            }
+          }
+        ]
+      },
+      "selection": {
+        "en": {
+          "macro_f1": 0.9595604919916777,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2604166666666667,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9858069436176379,
+          "false_releases": 1,
+          "gold_hold": 416,
+          "coverage": 0.2725694444444444,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      },
+      "fixed": {
+        "en": {
+          "macro_f1": 0.9595604919916777,
+          "false_releases": 2,
+          "gold_hold": 416,
+          "coverage": 0.2604166666666667,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 0.9858069436176379,
+          "false_releases": 1,
+          "gold_hold": 416,
+          "coverage": 0.2725694444444444,
+          "source_hits": {
+            "log": [
+              992,
+              992
+            ],
+            "memo": [
+              1056,
+              1056
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "published_projection": "Per-epoch language summaries; complete family matrices are retained in final results. Training metadata is not a byte copy of the local history."
+}

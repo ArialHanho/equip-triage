@@ -7,11 +7,13 @@ from torch import nn
 
 from ..encoding import DOMAINS
 from ..model import EncoderBlock
-from .sources import MAX_BYTES, MAX_UNITS
+from .sources import BANDS, CHANNELS, MAX_BYTES, MAX_UNITS
 
 PUBLIC_ID = "distilbert/distilbert-base-multilingual-cased"
 PUBLIC_REV = "45c032ab32cc946ad88a166f7cb282f58c753c2e"
-MODES = ("joint", "parallel", "unbound", "pooled", "log_only", "memo_only", "direct")
+MODES = ("joint", "parallel", "unbound", "pooled", "log_only", "memo_only", "direct",
+         "interaction", "gated_interaction", "typed", "typed_interaction",
+         "witness", "witness_nolocal", "witness_anchor", "witness_words", "witness_scoped", "witness_grounded")
 
 
 @dataclass
@@ -23,12 +25,14 @@ class Batch:
     ages: torch.Tensor
     order: torch.Tensor
     domains: torch.Tensor
+    channels: torch.Tensor | None = None
+    bands: torch.Tensor | None = None
 
     def to(self, device):
         return Batch(
             self.texts,
             *(
-                v.to(device)
+                v.to(device) if v is not None else None
                 for v in (
                     self.row_ids,
                     self.modalities,
@@ -36,6 +40,8 @@ class Batch:
                     self.ages,
                     self.order,
                     self.domains,
+                    self.channels,
+                    self.bands,
                 )
             ),
         )
@@ -52,6 +58,7 @@ def batch(snapshots):
         for v in (0, 0, -1, 0, 0)
     ]
     row_ids, kinds, owners, ages, order = arrays
+    channels, bands = torch.zeros_like(row_ids), torch.zeros_like(row_ids)
     text_ids = {"": 0}
     domains = []
     for i, snap in enumerate(snapshots):
@@ -59,12 +66,15 @@ def batch(snapshots):
         for j, u in enumerate(snap.units):
             row_ids[i, j] = text_ids.setdefault(u.text, len(text_ids))
             kinds[i, j] = 1 if u.modality == "log" else 2
+            if u.modality == "log":
+                channels[i, j] = CHANNELS.index(u.channel) + 1
+                bands[i, j] = BANDS.index(u.band) + 1
             owners[i, j], ages[i, j], order[i, j] = (
                 u.slot,
                 min(u.age, 60),
                 min(u.order, 31),
             )
-    return Batch(tuple(text_ids), *arrays, torch.tensor(domains))
+    return Batch(tuple(text_ids), *arrays, torch.tensor(domains), channels, bands)
 
 
 class ByteRows(nn.Module):
@@ -175,6 +185,16 @@ class JointEncoder(nn.Module):
         ):
             raise ValueError("Unsupported encoder configuration")
         self.mode, self.width, self.backbone = mode, width, backbone
+        if mode.startswith("witness"):
+            if backbone != "bytes":
+                raise ValueError("Witness uses a native byte encoder")
+            from .witness import WitnessEncoder
+            self.witness = WitnessEncoder(width, local=mode != "witness_nolocal",
+                                          anchored=mode == "witness_anchor",
+                                          words=mode == "witness_words",
+                                          scoped=mode in ("witness_scoped","witness_grounded"),
+                                          grounded=mode == "witness_grounded")
+            return
         self.rows = (
             ByteRows(width)
             if backbone == "bytes"
@@ -185,8 +205,17 @@ class JointEncoder(nn.Module):
         self.domain = nn.Embedding(len(DOMAINS), width)
         self.row_norm = nn.LayerNorm(width)
         self.memo_reader, self.log_reader = Reader(width), Reader(width)
+        self.typed = mode in ("typed", "typed_interaction")
+        if self.typed:
+            self.channel = nn.Embedding(len(CHANNELS) + 1, width, padding_idx=0)
+            self.band = nn.Embedding(len(BANDS) + 1, width, padding_idx=0)
+        self.interaction = mode in ("interaction", "gated_interaction", "typed_interaction")
+        if mode == "gated_interaction":
+            # Query-dependent output gate, adapted to the single-head source reader.
+            self.note_gate = nn.Linear(width, width)
+            self.condition_norm = nn.LayerNorm(width)
         self.fuse = nn.Sequential(
-            nn.Linear(3 * width, 2 * width),
+            nn.Linear((5 if self.interaction else 3) * width, 2 * width),
             nn.GELU(),
             nn.Linear(2 * width, width),
             nn.LayerNorm(width),
@@ -195,10 +224,20 @@ class JointEncoder(nn.Module):
         self.route_slot, self.route_hold = nn.Linear(width, 1), nn.Linear(width, 1)
 
     def forward(self, b):
+        if self.mode.startswith("witness"):
+            return self.witness(b)
         slots = torch.arange(2, device=b.domains.device)
         q = self.domain(b.domains) + self.owner(slots)
+        content = self.rows(b.texts)[b.row_ids]
+        if self.typed:
+            if b.channels is None or b.bands is None:
+                raise ValueError("Typed models require channel and band tensors from batch()")
+            # Raw telemetry categories already exist in the input schema. Do not
+            # make the text encoder relearn their serialization from UTF-8 bytes.
+            log_content = self.channel(b.channels) + self.band(b.bands)
+            content = torch.where(b.modalities.eq(1)[..., None], log_content, content)
         rows = self.row_norm(
-            self.rows(b.texts)[b.row_ids]
+            content
             + self.modality(b.modalities)
             + self.owner(b.owners.clamp_min(0))
             + self.age(b.ages)
@@ -215,11 +254,19 @@ class JointEncoder(nn.Module):
         )
         is_mean = self.mode in ("pooled", "direct")
         note, note_scores = self.memo_reader(q, rows, note_mask, is_mean)
-        conditioned = self.mode in ("joint", "unbound")
+        conditioned = self.mode in ("joint", "unbound", "typed") or self.interaction
+        log_query = q + note if conditioned else q
+        if self.mode == "gated_interaction":
+            note = note * self.note_gate(q).sigmoid()
+            log_query = self.condition_norm(q + note)
         log, log_scores = self.log_reader(
-            q + note if conditioned else q, rows, log_mask, is_mean
+            log_query, rows, log_mask, is_mean
         )
-        candidate = self.fuse(torch.cat((q, note, log), -1))
+        features = (q, note, log)
+        if self.interaction:
+            # Expose agreement/disagreement instead of requiring an MLP to discover it.
+            features += (note * log, (note - log).abs())
+        candidate = self.fuse(torch.cat(features, -1))
         route = torch.cat(
             (
                 self.route_slot(candidate).squeeze(-1),

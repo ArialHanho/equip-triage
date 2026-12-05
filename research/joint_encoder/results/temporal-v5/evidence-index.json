@@ -1,0 +1,51 @@
+{
+  "zip_sha256": "4f236091a4ec60197a748c138f711ce7e61b2dd3389f85f6636959c86f1c5230",
+  "files": [
+    {
+      "path": "anchored17/training.json",
+      "sha256": "0521921315b3e92ba1a3d42e8008a243eb32dc456ffc166b4049f8596c4a9c5c",
+      "bytes": 670506
+    },
+    {
+      "path": "final.json",
+      "sha256": "91736cf6ced0f7d1c7d189ac878a8ae0c8aeef4156897df551a1880f61a8bbee",
+      "bytes": 2801005
+    },
+    {
+      "path": "native17/training.json",
+      "sha256": "8bbe77fb9473b99c8ed458c82495874989f037aaf1b40fb96e51d96daf7d64eb",
+      "bytes": 671631
+    },
+    {
+      "path": "native41/training.json",
+      "sha256": "69500d45afaaa498aed6fd6a6a43de99b15865b065441db1b66e270eee0ccba9",
+      "bytes": 670198
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "c0ea078146fe8815e3cfb1f6484d5d96e480e112b30ca14841bbec43fb622bf7",
+      "bytes": 1652
+    },
+    {
+      "path": "public/training.json",
+      "sha256": "be82e857f88b6508b48a2a9aa23705814fcc9ef61e6edabc13df4574d4408eb3",
+      "bytes": 671143
+    },
+    {
+      "path": "public-f1-control-final.json",
+      "sha256": "7a056e3507552f1d144ed0ce0b9845cd416be0fdc89992b956bc5a78fde2413c",
+      "bytes": 274903
+    },
+    {
+      "path": "public-f1-control-lock.json",
+      "sha256": "aaed50b4c02f77ce0e08b7c56573a2ea49f513dd310f072f9218d3c3b790a39c",
+      "bytes": 138378
+    },
+    {
+      "path": "selection-lock.json",
+      "sha256": "fb6ffaffc0c8d8b09b03e5414c61677d0fa230c074c38a856a4c556a21ed8d7d",
+      "bytes": 46233
+    }
+  ],
+  "note": "Seal and final JSON bytes preserved. Training/baseline metadata paths normalized; full metrics retained."
+}

@@ -1,0 +1,91 @@
+{
+  "version": "witness-consensus-v4",
+  "primary": "strict",
+  "development": "Reader pair chosen after V3 final became development data. No new training or weight updates.",
+  "datasets": {
+    "calibration": {
+      "rows": 1152,
+      "families": [
+        "con_c0",
+        "con_c1",
+        "con_c2",
+        "con_c3"
+      ],
+      "labeled_sha256": "7e6944b77c1ed3c6a5f737312b75f6750bee0bc6b9225f27b20fb26e1583c314"
+    },
+    "test": {
+      "rows": 3840,
+      "families": [
+        "con_f0",
+        "con_f1",
+        "con_f2",
+        "con_f3",
+        "con_f4",
+        "con_f5",
+        "con_f6",
+        "con_f7"
+      ],
+      "labeled_sha256": "2bf31c1a9e3155c448d364db1ce945687068139591fb2554a1f4860108bff296"
+    }
+  },
+  "models": {
+    "strict": {
+      "kind": "consensus",
+      "members": [
+        {
+          "path": "artifacts\\recovery-v3\\bigru-17-rdrop0\\epoch-2.pt",
+          "sha256": "6176656b4a013272fa39ee401f4ded5ed7455d5c798d94a04d4c0b70a5258550"
+        },
+        {
+          "path": "artifacts\\recovery-v3\\bigru-41-rdrop0.25\\epoch-1.pt",
+          "sha256": "2c10e865ebb04941eb30b64c75e6e9c035a92c30a1f3f03bd6d4e88f41791cd2"
+        }
+      ]
+    },
+    "average": {
+      "kind": "average",
+      "members": [
+        {
+          "path": "artifacts\\recovery-v3\\bigru-17-rdrop0\\epoch-2.pt",
+          "sha256": "6176656b4a013272fa39ee401f4ded5ed7455d5c798d94a04d4c0b70a5258550"
+        },
+        {
+          "path": "artifacts\\recovery-v3\\bigru-41-rdrop0.25\\epoch-1.pt",
+          "sha256": "2c10e865ebb04941eb30b64c75e6e9c035a92c30a1f3f03bd6d4e88f41791cd2"
+        }
+      ]
+    },
+    "v3_single": {
+      "kind": "neural",
+      "path": "artifacts\\recovery-v3\\bigru-17-rdrop0\\epoch-2.pt",
+      "sha256": "6176656b4a013272fa39ee401f4ded5ed7455d5c798d94a04d4c0b70a5258550"
+    },
+    "char16": {
+      "kind": "character",
+      "path": "artifacts\\recovery-v3\\char-claims-C16.joblib",
+      "sha256": "ed7fcd28953e31545fbe5369c0f457f41a1748d2b6a2d8ac875743133c0d8807"
+    },
+    "char64": {
+      "kind": "character",
+      "path": "artifacts\\recovery-v3\\char-claims-C64.joblib",
+      "sha256": "32e8f9d993d42f52ef90f1722ea9e7687a92ffea2e410e5b3eb00287eac05112"
+    },
+    "distilmbert": {
+      "kind": "neural",
+      "path": "artifacts\\recovery-v3\\distilmbert-17-rdrop0\\epoch-2.pt",
+      "sha256": "ff4f4585b961df7672919d6d5f8e4af1b7a709071cb3ee01cd8da1f1bca8cff4"
+    },
+    "previous": {
+      "kind": "previous",
+      "path": "models/witness-v2-ensemble.pt",
+      "sha256": "111b97677ced1c909989a360bf676aee709496c0fc6cd4bd600a773608a9663e"
+    }
+  },
+  "calibration_caps": {
+    "en": 0.0,
+    "ko": 0.0
+  },
+  "policy": "Hard unanimity per candidate before first-check policy; disputed states become unknown. Average is a separate control.",
+  "source_sha256": "c3db4fdb7e2ba79dea27e3c46c9a6a66eda026c1cf634a3793135f081a49b64c",
+  "final_rule": "No test scoring before calibration lock; no test-dependent operating variant change."
+}

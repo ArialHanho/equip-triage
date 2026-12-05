@@ -1,4 +1,4 @@
-"""Read JSONL cutoff snapshots and return learned source IDs and first-check decisions."""
+"""Read JSONL cutoff snapshots and return source IDs and first-check decisions."""
 
 import argparse
 import json

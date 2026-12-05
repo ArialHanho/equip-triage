@@ -1,0 +1,23 @@
+{
+  "stage": "Development-driven recipe fixed before final scoring; not preregistered before development.",
+  "runs": [
+    "span-17-rdrop0.25",
+    "bigru-17-rdrop0.25",
+    "bigru-41-rdrop0.25",
+    "bigru-73-rdrop0.25",
+    "span-17-rdrop0",
+    "bigru-17-rdrop0",
+    "distilmbert-17-rdrop0"
+  ],
+  "native_epochs": 8,
+  "public_epochs": 5,
+  "character_C": [
+    1,
+    4,
+    16,
+    64
+  ],
+  "primary": "Native reader with highest selection English macro-F1 satisfying language-wise no-increase against previous and data-lock caps. Ties: Korean F1, fewer errors, then lexicographic run name. Earliest tied epoch.",
+  "final_access": "Final families have not been scored. All selected arms and controls will be reported, including fixed-threshold results.",
+  "previous": "Bundled unchanged v2 ensemble. Public pretrained model is a separate comparison, not a native selection candidate."
+}

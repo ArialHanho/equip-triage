@@ -5,10 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "equip-triage"
 version = "0.1.0"
-description = "A native PyTorch Transformer for candidate states in equipment memos"
+description = "A bilingual span-attention evidence reader for equipment logs and memos"
 requires-python = ">=3.11"
 dependencies = ["torch>=2.6,<3"]
 license = {file = "LICENSE"}
+
+[project.optional-dependencies]
+research = ["scikit-learn==1.8.0", "transformers==4.57.3", "safetensors>=0.5,<1"]
 
 [project.scripts]
 equip-triage = "equip_triage.cli:main"
