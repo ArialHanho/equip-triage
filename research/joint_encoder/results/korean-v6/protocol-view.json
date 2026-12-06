@@ -1,0 +1,138 @@
+{
+  "version": "korean-expert-v6",
+  "primary": "routed_consensus",
+  "native_arms": [
+    "plain17",
+    "jamo17",
+    "hybrid17",
+    "hybrid41",
+    "distil",
+    "koelectra"
+  ],
+  "epochs": 4,
+  "threshold": 0.7,
+  "training_records": 12466,
+  "korean_records": 6374,
+  "training_sha256": "0f007e3bcd6d1181e1cf2eee24d11f9679e3b7b019b0b60abfbcb4fefa1d2f51",
+  "frozen_english_sha256": "923abec70003b48782c4b810575bb7385a88f6aa316688bc074faa14c0320988",
+  "datasets": {
+    "selection": {
+      "rows": 3840,
+      "families": [
+        "tmp_f0",
+        "tmp_f1",
+        "tmp_f2",
+        "tmp_f3",
+        "tmp_f4",
+        "tmp_f5",
+        "tmp_f6",
+        "tmp_f7"
+      ],
+      "labeled_sha256": "cac43999f5ae874295b7449b81b02ae581fc0bc03ab0825b9425b1216b6212ea"
+    },
+    "calibration": {
+      "rows": 1152,
+      "families": [
+        "kr_c0",
+        "kr_c1",
+        "kr_c2",
+        "kr_c3"
+      ],
+      "labeled_sha256": "bee2cfa469e556f1964e1157f5b28f3a64b49c52738db9fa83706c20a1a7583a"
+    },
+    "test": {
+      "rows": 3840,
+      "families": [
+        "kr_f0",
+        "kr_f1",
+        "kr_f2",
+        "kr_f3",
+        "kr_f4",
+        "kr_f5",
+        "kr_f6",
+        "kr_f7"
+      ],
+      "labeled_sha256": "eb333956b78a65ba533b6cd9f4ad23b94b5294877ea064132b755974123d45af"
+    }
+  },
+  "source_sha256": {
+    "research/joint_encoder/korean_study.py": "511ff524e5c100ef232f078169ad83b3736771140ba7311f7d5dc82319202d2d",
+    "research/joint_encoder/korean_data.py": "72f3fd7efaf2ceafebbdabc3c89a7a6a01294699cbae4d9641c1548a8862414a",
+    "equip_triage/joint/korean.py": "095d5667badc4809bf5db13ae5f77dbb87d870753b8b1b83f0754fc889112c22",
+    "equip_triage/joint/reader.py": "c1ae92951a1e24bf9f7560af8c1b9ec25e178b74a823e64e26cb6fc349f39dc8",
+    "research/joint_encoder/local_readers.py": "ef0b9dc560496e466bf015d743b3e5750b5beb8f7953eb27e8ed266f6d414953"
+  },
+  "qwen_prompt": "Read the current measurement in the note, ignoring older or historical readings. Choose A for currently above the allowed band, B for currently within the allowed band, or C for unknown, unreadable, missing or uncertain current measurement. The note may be English or Korean. Output only A, B, or C.",
+  "local_assets": {
+    "qwen": {
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 659,
+          "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45"
+        },
+        {
+          "file": "generation_config.json",
+          "bytes": 242,
+          "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 7305,
+          "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 7031645,
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        },
+        {
+          "file": "vocab.json",
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        {
+          "file": "merges.txt",
+          "bytes": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        {
+          "file": "model.safetensors",
+          "bytes": 988097824,
+          "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+        }
+      ]
+    },
+    "koelectra": {
+      "repo": "monologg/koelectra-small-v3-discriminator",
+      "revision": "7488f8db0f208beff4a1f3f9bb3ed04650a89ed7",
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 458,
+          "sha256": "f243c4994815a04b20a084cd2ec24cc78326842d56a4923a8c6751ca0ea40c25"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 61,
+          "sha256": "cd074f01387ed507bc657bebc91c9653874194ba612ceecffe72e6d5c631988c"
+        },
+        {
+          "file": "vocab.txt",
+          "bytes": 263326,
+          "sha256": "9f50b0a44b0272dcf78bfd7a52a0815588f69918bb87ec60b21ca235c5aa0eb4"
+        },
+        {
+          "file": "pytorch_model.bin",
+          "bytes": 56577499,
+          "sha256": "cb3a73908dd25ea9f5ccac1aafc164b941339f11f3499ea6f1a08a8435bb7522"
+        }
+      ]
+    }
+  },
+  "selection": "Native: KO development F1 under zero false releases, then fewer errors; public: highest KO development F1. Earliest tied epoch. No test selection.",
+  "rule": "V5 is development/regression history. New calibration/final wording families fixed before fitting. English route and global threshold remain frozen.",
+  "target": "Higher Korean F1 than retrained DistilBERT with no more false releases in either language; English predictions equal frozen V5 on paired inputs."
+}

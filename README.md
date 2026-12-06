@@ -2,36 +2,45 @@
 
 # Equip Triage
 
-**A native PyTorch encoder for equipment logs and English or Korean work notes, alongside an offline CSV replay viewer.** For two registered checks, the joint encoder estimates which issue continues and predicts which log row and memo line support each state. The viewer reconstructs equipment/lot sequences and displays source records.
+**A native PyTorch encoder for equipment logs and English or Korean work notes, alongside an offline CSV replay viewer.** For two registered checks, the joint encoder returns candidate states, a first check or hold, and the supporting log-row and memo-line IDs. The viewer reconstructs equipment/lot sequences and displays source records.
 
 [Joint encoder](#joint-log-and-memo-encoder) · [Log viewer](#csv-log-review) · [Run the memo model](#run-the-memo-model) · [Architecture](#transformer-architecture) · [Python API](docs/MEMO_MODEL.md) · [Evaluation archive](docs/EVALUATION.md)
 
 ## Joint log and memo encoder
 
-**Research preview.** The joint encoder has not passed the baseline comparison. No joint checkpoint is recommended or shipped.
+**Research preview.** Witness selects the current evidence span and classifies its local words. The English path is frozen; Korean experts add subcharacter composition and longer-clause context.
 
-Train a small local checkpoint and run the reusable `equip_triage.joint` API from the checkout.
+Run the bundled research checkpoint from the checkout on the synthetic examples.
 
 ```sh
-python -m pip install . scikit-learn==1.8.0
-python -m research.joint_encoder.run --profile pilot --work artifacts/joint-pilot prepare
-python -m research.joint_encoder.run --profile pilot --work artifacts/joint-pilot fit --arm joint --device cpu --microbatch 4
-python -m equip_triage.joint --model artifacts/joint-pilot/models/joint-17/model.pt --input examples/joint-observations.jsonl
+python -m pip install .
+python -m equip_triage.joint --model models/witness-korean.pt --input examples/joint-observations.jsonl
 ```
 
-The cutoff selects observations available for that equipment and lot. Registration rows identify the two candidates. A query for each check first reads its memo lines, then uses that representation to search its log rows. The shared state head predicts continuing, cleared or unknown. Gaps, source conflicts and missing or stale observations trigger a separate hold decision. [Schema, tensor API and output fields](docs/JOINT_ENCODER.md) · [Self-contained Colab training and comparison](notebooks/equip-triage-joint-colab.ipynb)
+The cutoff selects available observations for each registered candidate. The current memo claim is composed with its channel log into continuing, cleared or unknown. Freshness, unique channel binding and latest-source selection are explicit domain priors; gaps and conflicts independently veto a release. [Schema / API](docs/JOINT_ENCODER.md) · [Model card](docs/STABILITY_MODEL_CARD.md)
 
-![Two source streams enter the equipment and time window, then memo- and log-specific readers return source IDs and states.](docs/assets/joint-overview-en.svg)
+![Observed script selects Korean experts or the frozen English path, followed by shared evidence conditions.](docs/assets/witness-korean-overview-en.svg)
 
-[Editable architecture, English and Korean](docs/assets/joint-overview.drawio)
+[Editable architecture · English / Korean](docs/assets/witness-korean.drawio)
 
 ### Inside the joint encoder
 
-![Native byte embeddings, bidirectional masked-key attention, residual paths and the four heads of the row encoder.](docs/assets/joint-encoder-en.svg)
+![Korean span reader: raw and jamo word composition, context selection and local value classification.](docs/assets/witness-korean-detail-en.svg)
 
-The model shares the same encoder across rows. It adds modality, registered slot, age and within-stream order to each row vector. Source pointers are trained against original log and memo IDs and can return an empty result. [Editable layer detail](docs/assets/joint-encoder.drawio) · [Implementation](equip_triage/joint/model.py)
+The Korean reader combines raw/NFD-jamo word CNNs, a BiGRU and gated self-attention. Context selects contiguous 1–4-word spans; the local value classifier reads those words. Original offsets are retained, with no gold span at inference. Expert state probabilities are pooled in log space after averaging late checkpoints within each seed. [Implementation](equip_triage/joint/korean.py) · [Editable layer detail](docs/assets/witness-korean.drawio)
 
-On a 288-record synthetic CPU pilot, the conditioned encoder's first-check macro-F1 was 0.228 in English and 0.214 in Korean. A scoped rule reached 1.000 in both languages, and character/event features reached 0.623 and 0.641. The native reader identified the correct log row in 116 of 248 annotated cases per language. The field and full joint CUDA comparison have no measured results in this release. [Metrics and limitations](research/joint_encoder/REPORT.md)
+The model has 792,088 parameters and keeps the English path and 0.7 threshold frozen. Measurements on the same inputs are below.
+
+| Model | EN F1 | KO F1 | False releases EN / KO |
+|---|---:|---:|---:|
+| Witness · late mean + log pool | 1.0000 | 0.9880 | 0 / 0 |
+| Multilingual DistilBERT | 1.0000 | 0.9827 | 0 / 5 |
+| KoELECTRA-small v3 | 1.0000 | 1.0000 | 0 / 0 |
+| Qwen2.5-0.5B · zero-shot | 0.2170 | 0.1813 | 0 / 0 |
+| Character claim model C=64 | 0.8613 | 0.9595 | 1 / 0 |
+| Frozen Witness v5 | 1.0000 | 0.8913 | 0 / 0 |
+
+Korean: eight new authored wording families. English: the reused v5 retention grammar. Each cohort has 1,920 packets and 1,440 gold holds. Qwen is a fixed-prompt zero-shot control; other newly fitted readers are supervised. Vocabulary and synthetic mechanism recur. These results do not establish field transfer or absence of overfitting. The paired-family interval does not yet establish statistical superiority over DistilBERT. [Methods, papers and complete comparisons](research/joint_encoder/STABILITY_STUDY.md) · [Original joint-v1 pilot](research/joint_encoder/REPORT.md)
 
 ## CSV log review
 

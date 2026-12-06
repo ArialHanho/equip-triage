@@ -2,36 +2,45 @@
 
 # Equip Triage
 
-**장비 로그와 한·영 작업 메모를 함께 읽는 PyTorch 인코더와 오프라인 CSV 점검 도구입니다.** 결합 인코더는 등록된 점검 후보 두 개의 상태를 추정하고 각 상태를 뒷받침할 것으로 추정한 로그 행과 메모 줄의 ID를 반환합니다. CSV 뷰어는 장비·LOT별 순서와 원본 기록을 보여 줍니다.
+**장비 로그와 한·영 작업 메모를 함께 읽는 PyTorch 인코더와 오프라인 CSV 점검 도구입니다.** 결합 인코더는 등록된 점검 후보 두 개의 상태와 첫 점검 또는 보류를 반환하고, 판단에 사용한 로그 행·메모 줄의 ID를 함께 보여 줍니다. CSV 뷰어는 장비·LOT별 순서와 원본 기록을 보여 줍니다.
 
 [결합 인코더](#로그메모-결합-인코더) · [로그 화면](#csv-로그-검토) · [메모 모델 실행](#메모-모델-실행) · [구조도](#트랜스포머-구조) · [Python API](docs/MEMO_MODEL.md) · [검증 기록](docs/EVALUATION.md)
 
 ## 로그·메모 결합 인코더
 
-**연구용 프리뷰입니다.** 결합 모델은 아직 기준선을 넘지 못했습니다. 결합 모델의 권장 가중치는 배포하지 않습니다.
+**연구용 프리뷰입니다.** 현재 구간을 선택하고 지역 값 표현으로 판독하는 Witness 모델입니다. 영어 경로를 고정하고 한국어 자모·긴 구절 문맥을 읽는 전문가를 추가했습니다.
 
-저장소 루트에서 작은 체크포인트를 학습한 뒤 `equip_triage.joint`로 합성 예제를 판독할 수 있습니다.
+저장소 루트에서 포함된 연구 가중치로 합성 예제를 판독할 수 있습니다.
 
 ```sh
-python -m pip install . scikit-learn==1.8.0
-python -m research.joint_encoder.run --profile pilot --work artifacts/joint-pilot prepare
-python -m research.joint_encoder.run --profile pilot --work artifacts/joint-pilot fit --arm joint --device cpu --microbatch 4
-python -m equip_triage.joint --model artifacts/joint-pilot/models/joint-17/model.pt --input examples/joint-observations.jsonl
+python -m pip install .
+python -m equip_triage.joint --model models/witness-korean.pt --input examples/joint-observations.jsonl
 ```
 
-판단 시점까지 해당 장비·LOT에서 관측되고 수신된 기록을 모읍니다. 등록 행은 점검 후보 두 개를 정합니다. 각 후보의 쿼리가 먼저 메모를 읽고, 그 결과를 이용해 로그 행을 찾습니다. 공유 헤드가 지속·해소·불명을 추정합니다. 순번 누락, 원본 기록 충돌, 관측 누락·기한 초과가 있으면 별도 정책이 점검을 보류합니다. [입력 형식·텐서 API·반환값](docs/JOINT_ENCODER.md) · [Colab 학습·재개·비교 노트북](notebooks/equip-triage-joint-colab.ipynb)
+판단 시점까지 관측되고 수신된 로그·메모를 등록 후보별로 묶습니다. 메모의 현재 주장과 해당 채널 로그의 일치를 지속·해소·불명으로 합성합니다. 기한·고유 채널·최신 원본 선택은 명시적 도메인 조건이며, 순번 누락·충돌 등은 별도 정책으로 보류합니다. [Schema / API](docs/JOINT_ENCODER.md) · [Model card](docs/STABILITY_MODEL_CARD.md)
 
-![판단 시점 안의 로그와 메모를 후보별 리더가 읽고 상태와 원본 행 ID를 반환하는 구조](docs/assets/joint-overview-ko.svg)
+![한글 메모는 한국어 전문가, 그 외에는 고정 영어 경로를 사용하고 공유 근거 조건으로 상태를 합성하는 구조](docs/assets/witness-korean-overview-ko.svg)
 
-[편집 가능한 전체 구조도 · 한글/영문](docs/assets/joint-overview.drawio)
+[Editable architecture · English / Korean](docs/assets/witness-korean.drawio)
 
-### 결합 인코더 한 층
+### 결합 인코더 내부
 
-![행별 바이트 임베딩, 패딩 마스크를 적용한 양방향 어텐션, 잔차 연결과 네 개 헤드](docs/assets/joint-encoder-ko.svg)
+![Korean span reader: raw and jamo word composition, context selection and local value classification.](docs/assets/witness-korean-detail-ko.svg)
 
-모든 행에 같은 인코더를 쓰고, 각 행의 벡터에 출처 종류·후보 위치·경과 시간·순서를 더합니다. 어느 원본 행이 근거인지 지도학습하며 근거를 선택하지 않은 경우도 출력에 남깁니다. [편집 가능한 상세도](docs/assets/joint-encoder.drawio) · [구현 코드](equip_triage/joint/model.py)
+한국어 리더는 원문·NFD 자모 CNN의 단어 표현, BiGRU와 게이트 어텐션을 사용합니다. 문맥은 연속 1~4단어 구간을 선택하고 지역 값 분류기는 그 단어만 판독합니다. 원문 오프셋을 유지하며 추론에 구절 정답을 넣지 않습니다. 각 시드의 후기 체크포인트 가중치를 평균하고 전문가의 상태 확률을 로그 공간에서 합성합니다. [Implementation](equip_triage/joint/korean.py) · [Editable layer detail](docs/assets/witness-korean.drawio)
 
-합성 기록 288건의 CPU 파일럿에서 첫 점검 macro-F1은 영어 0.228, 한국어 0.214였습니다. 같은 자료에서 규칙은 두 언어 모두 1.000, 문자·이벤트 기준선은 0.623과 0.641이었습니다. 결합 인코더가 정답 로그 행을 찾은 건수는 양 언어 각각 248건 중 116건입니다. 현장 성능과 신규 결합 모델의 본 규모 CUDA 성능은 아직 측정되지 않았습니다. [비교 수치와 한계](research/joint_encoder/REPORT.md)
+파라미터 792,088개입니다. 기존 영어 경로와 0.7 임계값을 고정하고 동일 자료에서 다음과 같이 비교했습니다.
+
+| 모델 | 영어 F1 | 한국어 F1 | 오해제 영 / 한 |
+|---|---:|---:|---:|
+| Witness · late mean + log pool | 1.0000 | 0.9880 | 0 / 0 |
+| Multilingual DistilBERT | 1.0000 | 0.9827 | 0 / 5 |
+| KoELECTRA-small v3 | 1.0000 | 1.0000 | 0 / 0 |
+| Qwen2.5-0.5B · zero-shot | 0.2170 | 0.1813 | 0 / 0 |
+| Character claim model C=64 | 0.8613 | 0.9595 | 1 / 0 |
+| Frozen Witness v5 | 1.0000 | 0.8913 | 0 / 0 |
+
+한국어는 새 합성 문장군 8개, 영어는 기존 v5 회귀 문장 양식입니다. 각각 1,920건·정답 보류 1,440건입니다. Qwen은 고정 프롬프트의 제로샷 비교이며 나머지 새 모델은 지도학습합니다. 상태 어휘와 합성 동작은 공유합니다. 독립 현장 성능이나 과적합 부재를 입증한 수치는 아닙니다. 문장군 신뢰구간 기준의 통계적 우위는 아직 확인되지 않았습니다. [Methods, papers and complete comparisons](research/joint_encoder/STABILITY_STUDY.md) · [Original joint-v1 pilot](research/joint_encoder/REPORT.md)
 
 ## CSV 로그 검토
 

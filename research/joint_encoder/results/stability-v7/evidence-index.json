@@ -1,0 +1,15 @@
+{
+  "zip_sha256": "571a007935059aa49cf1fd3c06c1a00c068519f61ab5f58e361a71664dad4f9a",
+  "files": [
+    {
+      "path": "final.json",
+      "sha256": "648168cc5a2a8154b9f8317f2dfef86ef067cc068c46275da8198012797e4689",
+      "bytes": 3105874
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "a0f61f0df4a8c4b8b935c6aa6aa416248a0c4cf60b9f215515934383c2460256",
+      "bytes": 11721
+    }
+  ]
+}

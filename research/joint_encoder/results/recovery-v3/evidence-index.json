@@ -1,0 +1,66 @@
+{
+  "zip_sha256": "7156fa4f3cac019b5e3aad00d4aa8a61ccf2e3dfbbb823ecca1a4c01ddbbf875",
+  "files": [
+    {
+      "path": "baselines.json",
+      "sha256": "45ca249006d9e34123a7a088fe8502daa9afbc17ad0f8e6c3589a3a7f3a98063",
+      "bytes": 1407190
+    },
+    {
+      "path": "bigru-17-rdrop0/training.json",
+      "sha256": "a56f62149fcb5152b2d9f652b5176741f0cdce0ef650641c48c6ae0f4a343ba3",
+      "bytes": 2098098
+    },
+    {
+      "path": "bigru-17-rdrop0.25/training.json",
+      "sha256": "2d47ef3c03c8bef6ac2c5f1d9ac38fe1efcf92cfa9e77ba22204a82796da1249",
+      "bytes": 2097889
+    },
+    {
+      "path": "bigru-41-rdrop0.25/training.json",
+      "sha256": "ad612b08199f91f9e5f955dabf444cc5f786013e832fb43e4a590b9cc9cfc27f",
+      "bytes": 2097886
+    },
+    {
+      "path": "bigru-73-rdrop0.25/training.json",
+      "sha256": "ba4c20fe7d2f66a823ca512efa0d538160294a539653698d8099466e3ab12276",
+      "bytes": 2098654
+    },
+    {
+      "path": "data-lock.json",
+      "sha256": "e7c57e1fc7a33bd5eb9ef965216536acc43adc436588db5b0e7740dd19891695",
+      "bytes": 3244
+    },
+    {
+      "path": "distilmbert-17-rdrop0/training.json",
+      "sha256": "8619a5a231aa686d4b26be6a2f297cc72c6bf6ae13c233776ca0cc10c2c47832",
+      "bytes": 1314403
+    },
+    {
+      "path": "experiment-plan.json",
+      "sha256": "20e451a3d85b11cc0cf360be76378e667405ca14f02e72836d46ece8c46e4f5e",
+      "bytes": 919
+    },
+    {
+      "path": "final.json",
+      "sha256": "1925b85983909967a350110fe1753fdb62083aeaaa6c487564a7d27170896993",
+      "bytes": 4364877
+    },
+    {
+      "path": "selection-lock.json",
+      "sha256": "1fe60ba78ce1d6fc064f3efe91a16b04787a00b9f399a111bfe8adf36cf1bb42",
+      "bytes": 1919823
+    },
+    {
+      "path": "span-17-rdrop0/training.json",
+      "sha256": "e4cd9215f742f28e1d8608f8df53cf99eaaaff42b054a1aa652946d8207c60e0",
+      "bytes": 2109032
+    },
+    {
+      "path": "span-17-rdrop0.25/training.json",
+      "sha256": "4f3555cf85f723b4875b466ed6e1d1b047879604c5bd1f85d6b6f86bbb873ee7",
+      "bytes": 2107480
+    }
+  ],
+  "note": "Seal and final JSON bytes preserved. Training/baseline metadata paths normalized; full metrics retained."
+}

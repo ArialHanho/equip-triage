@@ -1,0 +1,194 @@
+{
+  "arm": "hybrid17",
+  "seed": 17,
+  "epochs": 4,
+  "training_records": 6374,
+  "parameters": 249927,
+  "batch": 32,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.0808947278145273,
+      "max_gradient": 9.541108131408691,
+      "steps": 200,
+      "seconds": 49.95316690002801,
+      "calibration": {
+        "threshold": 0.7
+      },
+      "selection": {
+        "en": {
+          "macro_f1": 1.0,
+          "false_releases": 0,
+          "gold_hold": 1440,
+          "coverage": 0.25,
+          "source_hits": {
+            "log": [
+              3264,
+              3264
+            ],
+            "memo": [
+              3456,
+              3456
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 1.0,
+          "false_releases": 0,
+          "gold_hold": 1440,
+          "coverage": 0.25,
+          "source_hits": {
+            "log": [
+              3264,
+              3264
+            ],
+            "memo": [
+              3456,
+              3456
+            ]
+          }
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 0.0001706989148894439,
+      "max_gradient": 0.012422444298863411,
+      "steps": 400,
+      "seconds": 94.52879309997661,
+      "calibration": {
+        "threshold": 0.7
+      },
+      "selection": {
+        "en": {
+          "macro_f1": 1.0,
+          "false_releases": 0,
+          "gold_hold": 1440,
+          "coverage": 0.25,
+          "source_hits": {
+            "log": [
+              3264,
+              3264
+            ],
+            "memo": [
+              3456,
+              3456
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 1.0,
+          "false_releases": 0,
+          "gold_hold": 1440,
+          "coverage": 0.25,
+          "source_hits": {
+            "log": [
+              3264,
+              3264
+            ],
+            "memo": [
+              3456,
+              3456
+            ]
+          }
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 0.00010295039074098592,
+      "max_gradient": 0.062475547194480896,
+      "steps": 600,
+      "seconds": 139.42414750001626,
+      "calibration": {
+        "threshold": 0.7
+      },
+      "selection": {
+        "en": {
+          "macro_f1": 1.0,
+          "false_releases": 0,
+          "gold_hold": 1440,
+          "coverage": 0.25,
+          "source_hits": {
+            "log": [
+              3264,
+              3264
+            ],
+            "memo": [
+              3456,
+              3456
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 1.0,
+          "false_releases": 0,
+          "gold_hold": 1440,
+          "coverage": 0.25,
+          "source_hits": {
+            "log": [
+              3264,
+              3264
+            ],
+            "memo": [
+              3456,
+              3456
+            ]
+          }
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 8.435318284509643e-05,
+      "max_gradient": 0.033362846821546555,
+      "steps": 800,
+      "seconds": 183.9750685999752,
+      "calibration": {
+        "threshold": 0.7
+      },
+      "selection": {
+        "en": {
+          "macro_f1": 1.0,
+          "false_releases": 0,
+          "gold_hold": 1440,
+          "coverage": 0.25,
+          "source_hits": {
+            "log": [
+              3264,
+              3264
+            ],
+            "memo": [
+              3456,
+              3456
+            ]
+          }
+        },
+        "ko": {
+          "macro_f1": 1.0,
+          "false_releases": 0,
+          "gold_hold": 1440,
+          "coverage": 0.25,
+          "source_hits": {
+            "log": [
+              3264,
+              3264
+            ],
+            "memo": [
+              3456,
+              3456
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "research/joint_encoder/korean_study.py": "511ff524e5c100ef232f078169ad83b3736771140ba7311f7d5dc82319202d2d",
+    "research/joint_encoder/korean_data.py": "72f3fd7efaf2ceafebbdabc3c89a7a6a01294699cbae4d9641c1548a8862414a",
+    "equip_triage/joint/korean.py": "095d5667badc4809bf5db13ae5f77dbb87d870753b8b1b83f0754fc889112c22",
+    "equip_triage/joint/reader.py": "c1ae92951a1e24bf9f7560af8c1b9ec25e178b74a823e64e26cb6fc349f39dc8",
+    "research/joint_encoder/local_readers.py": "ef0b9dc560496e466bf015d743b3e5750b5beb8f7953eb27e8ed266f6d414953"
+  },
+  "projection": "Per-epoch language summaries; full final matrices and original seal files are in full-evidence.zip."
+}

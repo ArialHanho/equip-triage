@@ -1,4 +1,77 @@
-# Joint log and memo encoder · joint-v1
+# Joint log and memo API
+
+## Korean context expert
+
+`models/witness-korean.pt` uses `equip-triage/script-expert-v1`. It embeds a frozen
+English v5 checkpoint and a Korean state-probability pool. Load it through the same
+`load_model` / `predict` API. The selected current memo's observed Hangul script
+chooses the Korean path; other notes use the unchanged English path. Mixed notes
+containing Hangul use the Korean expert. The global threshold stays 0.7.
+
+The current Korean pool averages checkpoints 2/3/4 within each seed, then combines
+expert state probabilities in normalized log space. `readers_agree` reports a
+vote diagnostic; it is not a unanimity requirement in this log-pool version.
+
+The Korean word encoder combines raw UTF-8 and NFD-decomposed jamo CNN features
+while retaining original character offsets. A gated self-attention refinement
+follows the BiGRU context. It selects spans and interprets local word values with
+the same tensor/output contract below. There is no inference-time status lexicon
+or gold language label. Source guards and channel binding are explicit priors.
+
+See the [Korean expert card](STABILITY_MODEL_CARD.md) and
+[new local comparison](../research/joint_encoder/STABILITY_STUDY.md) for qualification,
+data splits, baselines and limitations. The promoted default, when qualification
+passes, is also available at `models/witness-span.pt`; v5 remains preserved as
+`models/witness-v5-frozen.pt`.
+
+## V5 Witness span reader
+
+The preserved `models/witness-v5-frozen.pt` uses the `equip-triage/joint-consensus-v1`
+checkpoint format with two native `equip-triage/reader-v1` members. It loads through
+`load_model` and uses the same input window, source guards,
+JSONL CLI and `predict` interface described below. See the
+[model card](WITNESS_V5_MODEL_CARD.md) and [v5 study](../research/joint_encoder/TEMPORAL_STUDY.md).
+
+The reader composes UTF-8 words, scores contiguous one-to-four-word spans with a
+Transformer or BiGRU context, and interprets their local contents. It receives no
+claim or span labels at inference. The current implementation uses schema-aware
+channel matching, unique latest memo/log selection and an explicit agreement rule;
+these source pointers are deterministic, rather than learned. New comparison
+readers share this policy. The input limit remains 160 UTF-8 bytes per note.
+
+`state` is `[batch, 2, 3]` log probability, ordered `continuing, cleared, unknown`.
+`memo` and `log` are `[batch, 2, units+1]` pointer scores with a final null slot.
+`candidate` is `[batch, 2, 9]`, concatenating channel, memo claim and log observation
+distributions. `predict` exposes these as `candidates[].witness`. A unique channel
+reference is recognized by the input entity schema, not by a learned entity tagger.
+The threshold in the checkpoint controls empirical selective decisions; it is not
+a certified error bound. The public DistilBERT research baseline additionally
+requires the pinned tokenizer assets next to its checkpoint.
+
+The bundled temporal readers use BiGRU context with zero channel-distance
+embeddings. Their state probabilities are averaged only when their candidate
+state votes agree; disagreement becomes unknown. `predict` returns the boolean
+`candidates[].readers_agree`. It describes reader predictions, not whether their
+interpretation is true. The separately bundled average control omits this veto.
+
+```sh
+python -m equip_triage.joint --model models/witness-v5-frozen.pt --input examples/joint-observations.jsonl
+```
+
+## Historical joint-v1 and word-attention variants
+
+The architecture and training commands in the following sections describe the
+original joint-v1 unless a Witness variant is explicitly named. Older checkpoints
+and the memo-only API remain loadable.
+
+The follow-up [Witness evidence attention study](../research/joint_encoder/WITNESS_STUDY.md)
+adds a native local-byte/Pre-LN memo reader, channel and claim distributions, and
+an explicit evidence-agreement head. Its checkpoints load through the same API.
+`predict` additionally returns per-candidate `witness.referenced_channel`,
+`witness.memo_claim` and `witness.log_observation` probabilities. These represent
+the model's interpretation of visible records. Scoped/grounded channel binding
+uses the declared input entity prior; claim interpretation is learned. The Witness `candidate` tensor is
+`[batch, 2, 9]`, containing the three distributions, rather than a width-32 embedding.
 
 `equip_triage.joint` returns two candidate state distributions, learned source pointers and a first-check decision for an equipment/lot cutoff. The CPU pilot trains locally from random initialization. The larger comparison has a separate CUDA notebook and checkpoint directory. [Synthetic example packets](../examples/joint-observations.jsonl) · [Colab notebook](../notebooks/equip-triage-joint-colab.ipynb) · [Protocol and measurements](../research/joint_encoder/REPORT.md)
 

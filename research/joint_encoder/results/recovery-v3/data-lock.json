@@ -1,0 +1,130 @@
+{
+  "version": "english-recovery-v3",
+  "datasets": {
+    "train": {
+      "rows": 12960,
+      "families": [
+        "bench",
+        "cycle",
+        "load",
+        "portable",
+        "rec_t0_0",
+        "rec_t0_1",
+        "rec_t0_2",
+        "rec_t0_3",
+        "rec_t1_0",
+        "rec_t1_1",
+        "rec_t1_2",
+        "rec_t1_3",
+        "rec_t2_0",
+        "rec_t2_1",
+        "rec_t2_2",
+        "rec_t2_3",
+        "restart",
+        "scope_t0",
+        "scope_t1",
+        "scope_t2",
+        "scope_t3",
+        "scope_t4",
+        "scope_t5",
+        "scope_t6",
+        "scope_t7",
+        "scope_t8",
+        "scope_t9",
+        "second",
+        "shift",
+        "warm"
+      ],
+      "labels": {
+        "en/measurement": 450,
+        "ko/measurement": 450,
+        "en/data": 450,
+        "ko/data": 450,
+        "en/hold": 4680,
+        "ko/hold": 4680,
+        "en/equipment": 450,
+        "ko/equipment": 450,
+        "en/setup": 450,
+        "ko/setup": 450
+      },
+      "labeled_sha256": "4945ca1c41b10289974a90eef0b7382e67d774d99e8f0d5efb8c08f6ed921da3"
+    },
+    "selection": {
+      "rows": 1152,
+      "families": [
+        "rec_d0",
+        "rec_d1",
+        "rec_d2",
+        "rec_d3"
+      ],
+      "labels": {
+        "en/measurement": 40,
+        "ko/measurement": 40,
+        "en/data": 40,
+        "ko/data": 40,
+        "en/hold": 416,
+        "ko/hold": 416,
+        "en/equipment": 40,
+        "ko/equipment": 40,
+        "en/setup": 40,
+        "ko/setup": 40
+      },
+      "labeled_sha256": "9134d7cf0bf9c0775f712909181b2a21386d6edf54da2bbf2d56c27e17717dab"
+    },
+    "calibration": {
+      "rows": 1152,
+      "families": [
+        "rec_d4",
+        "rec_d5",
+        "rec_d6",
+        "rec_d7"
+      ],
+      "labels": {
+        "en/measurement": 40,
+        "ko/measurement": 40,
+        "en/data": 40,
+        "ko/data": 40,
+        "en/hold": 416,
+        "ko/hold": 416,
+        "en/equipment": 40,
+        "ko/equipment": 40,
+        "en/setup": 40,
+        "ko/setup": 40
+      },
+      "labeled_sha256": "f6832ee636e9e4f0cebbda7396cea11e27855e565c117c8d080f3433c4e029f3"
+    },
+    "test": {
+      "rows": 3840,
+      "families": [
+        "rec_f0",
+        "rec_f1",
+        "rec_f2",
+        "rec_f3",
+        "rec_f4",
+        "rec_f5",
+        "rec_f6",
+        "rec_f7"
+      ],
+      "labels": {
+        "en/measurement": 120,
+        "ko/measurement": 120,
+        "en/data": 120,
+        "ko/data": 120,
+        "en/hold": 1440,
+        "ko/hold": 1440,
+        "en/equipment": 120,
+        "ko/equipment": 120,
+        "en/setup": 120,
+        "ko/setup": 120
+      },
+      "labeled_sha256": "95cf3d8a635ac089a03d370bbecbcf960edf3aa1e7b01ee92674edc80017a7b3"
+    }
+  },
+  "caps": {
+    "en": 0.005555555555555556,
+    "ko": 0.004629629629629629
+  },
+  "rule": "Fresh family holdout; no test scoring before final model and thresholds are sealed",
+  "annotation": "All trainable readers receive current claim and span labels; char baseline receives claim labels",
+  "source_sha256": "6186a15197b6822f2f2c96ad39b394fcec5c9b24c66845356ca67469dceaa447"
+}

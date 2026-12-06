@@ -174,6 +174,8 @@ class Example:
     logs: tuple
     memos: tuple
     gold_action: str
+    memo_claims: tuple = ()
+    memo_spans: tuple = ()
 
     def envelope(self):
         return {
@@ -223,11 +225,16 @@ def panel(split, family, fi, rep):
     orders = [lane_order, list(reversed(lane_order))]
     seed_order = rng.randrange(2**32)
 
-    def text(slot, lang, selected, value, previous):
+    def text(slot, lang, selected, value, previous, return_span=False):
         c = CHANNEL[aliases[slot]][selected][lang]
         s = STATUS[value][sy[slot]][lang]
         prior = STATUS[previous][old_sy[slot]][lang]
-        return family[1 + lang].format(c=c, s=s, p=prior)
+        template = family[1 + lang]
+        sentence = template.format(c=c, s=s, p=prior)
+        if return_span:
+            prefix = template.split('{s}', 1)[0].format(c=c, p=prior)
+            return sentence, (len(prefix), len(prefix)+len(s))
+        return sentence
 
     variants = VARIANTS + (("both_disagree", "late_arrival") if split == "test" else ())
     for variant in variants:
@@ -269,6 +276,7 @@ def panel(split, family, fi, rep):
                 report[active] = 2
             readings = {}
             gold_log, gold_memo = [None, None], [None, None]
+            claim_spans = [(-1,-1), (-1,-1)]
             for stage, order in enumerate(orders):
                 for pos, (j, ch) in enumerate(order):
                     idx = 2 + 4 * stage + pos
@@ -349,6 +357,7 @@ def panel(split, family, fi, rep):
                     notes.append(row)
                     if stage:
                         gold_memo[j] = rid
+                        claim_spans[j] = text(j, lang, chosen, value, old_status[j], True)[1]
                         if variant == "note_conflict" and j == active:
                             notes.append(
                                 dict(
@@ -451,6 +460,8 @@ def panel(split, family, fi, rep):
                 tuple(gold_log),
                 tuple(gold_memo),
                 gold,
+                tuple(report),
+                tuple(claim_spans),
             )
 
 

@@ -1,0 +1,60 @@
+{
+  "version": "temporal-composition-v5",
+  "primary": "strict",
+  "training_memos": 8370,
+  "training_sha256": "6cd8001e8069309053e703604bc1e6f92c730ee2b1b8c33baec20073a1eb161e",
+  "source_sha256": "8c74237baba151855b49f541871a0e5015d04f002977ead59c72855c5d60f0c5",
+  "reader_sha256": "8349d66960c79e8e85eb2d669260339619bc9277e648ccde0b1cd1c31f8d64c6",
+  "rule": "V3 and V4 are development history. Freeze new calibration/final before training. No final-dependent selection.",
+  "training": "Original unique memos + 4096 generated temporal compositions. Identical labels for all new readers.",
+  "caps": {
+    "en": 0.0,
+    "ko": 0.0
+  },
+  "runs": [
+    "native17",
+    "native41",
+    "anchored17",
+    "public"
+  ],
+  "datasets": {
+    "selection": {
+      "rows": 3840,
+      "families": [
+        "con_f0",
+        "con_f1",
+        "con_f2",
+        "con_f3",
+        "con_f4",
+        "con_f5",
+        "con_f6",
+        "con_f7"
+      ],
+      "labeled_sha256": "2bf31c1a9e3155c448d364db1ce945687068139591fb2554a1f4860108bff296"
+    },
+    "calibration": {
+      "rows": 1152,
+      "families": [
+        "tmp_c0",
+        "tmp_c1",
+        "tmp_c2",
+        "tmp_c3"
+      ],
+      "labeled_sha256": "563eb071cd599ca440c5e8c901797b2358f8f4d7b90ecb1cec19654b0fda8ca4"
+    },
+    "test": {
+      "rows": 3840,
+      "families": [
+        "tmp_f0",
+        "tmp_f1",
+        "tmp_f2",
+        "tmp_f3",
+        "tmp_f4",
+        "tmp_f5",
+        "tmp_f6",
+        "tmp_f7"
+      ],
+      "labeled_sha256": "cac43999f5ae874295b7449b81b02ae581fc0bc03ab0825b9425b1216b6212ea"
+    }
+  }
+}

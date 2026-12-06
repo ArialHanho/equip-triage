@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="680" viewBox="0 0 800 680" role="img" aria-labelledby="title">
+<title id="title">로그·메모 결합 인코더</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#52677a"/></marker></defs>
+<rect width="800" height="680" fill="#fff"/>
+<text x="400" y="38" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="24" font-weight="600" fill="#203243">로그·메모 결합 인코더</text>
+<polyline points="272,130 315,130" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="465,170 465,205 218,205 218,240" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="615,130 710,130 710,240" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="218,320 218,370 370,370 370,420" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="625,320 625,370 450,370 450,420" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="400,508 400,575" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="28" y="90" width="244" height="80" rx="7" fill="#eaf3fb" stroke="#44789d" stroke-width="2"/>
+<text x="150.0" y="120" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">원문 메모·로그</text>
+<text x="150.0" y="146" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">시점·등록 후보·근거 ID</text>
+<rect x="315" y="90" width="300" height="80" rx="7" fill="#f5f7fa" stroke="#52677a" stroke-width="2"/>
+<text x="465.0" y="120" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">관측 문자 기준 분기</text>
+<text x="465.0" y="146" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">한글 포함 메모 → 한국어 경로</text>
+<rect x="28" y="240" width="380" height="80" rx="7" fill="#eee8f6" stroke="#8064a2" stroke-width="2"/>
+<text x="218.0" y="270" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">한국어 구간 전문가</text>
+<text x="218.0" y="296" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">원문·자모 CNN / GRU + 어텐션</text>
+<rect x="480" y="240" width="290" height="80" rx="7" fill="#eaf3fb" stroke="#44789d" stroke-width="2"/>
+<text x="625.0" y="270" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">영어 v5 고정</text>
+<text x="625.0" y="296" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">같은 가중치와 0.7 임계값</text>
+<rect x="250" y="420" width="300" height="88" rx="7" fill="#e8f3ee" stroke="#48796a" stroke-width="2"/>
+<text x="400.0" y="450" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">공유 근거 조건</text>
+<text x="400.0" y="476" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">관측 일치·원본 조건·0.7</text>
+<rect x="200" y="575" width="400" height="70" rx="7" fill="#f5f7fa" stroke="#52677a" stroke-width="2"/>
+<text x="400.0" y="605" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">첫 점검 또는 보류 + 근거 ID</text>
+<text x="400.0" y="631" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">합성 자료의 제한된 연구 과제</text>
+</svg>
