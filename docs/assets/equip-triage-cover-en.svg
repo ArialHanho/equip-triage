@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="250" viewBox="0 0 800 250" role="img" aria-labelledby="title desc">
+<title id="title">Equip Triage — Read the claim. Check the observation.</title>
+<desc id="desc">Equipment logs and bilingual work notes. A first check or hold, with source references.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#7a8f9f"/></marker></defs>
+<rect x="1" y="1" width="798" height="248" rx="12" fill="#f8fafc" stroke="#dce4eb"/>
+<path d="M13 1H787" fill="none" stroke="#44789d" stroke-width="3"/>
+<g font-family="Arial, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" fill="#203243">
+<text x="32" y="34" font-size="11" font-weight="700" letter-spacing="1.8" fill="#44789d">EQUIP TRIAGE / WITNESS</text>
+<text x="32" y="81" font-size="30" font-weight="700">Read the claim.</text>
+<text x="32" y="119" font-size="30" font-weight="700">Check the observation.</text>
+<text x="32" y="154" font-size="14" fill="#52677a">Equipment logs and bilingual work notes.</text>
+<text x="32" y="177" font-size="14" fill="#52677a">A first check or hold, with source references.</text>
+<path d="M496 37V187" stroke="#dce4eb"/>
+<rect x="522" y="43" width="112" height="42" rx="7" fill="#eaf3fb" stroke="#b7cfdf"/>
+<rect x="652" y="43" width="112" height="42" rx="7" fill="#eee8f6" stroke="#cdbedf"/>
+<text x="578" y="69" text-anchor="middle" font-size="11" font-weight="700">CHANNEL LOG</text>
+<text x="708" y="69" text-anchor="middle" font-size="11" font-weight="700">CURRENT NOTE</text>
+<path d="M578 86V101H643V116M708 86V101H643" stroke="#7a8f9f" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<rect x="555" y="119" width="176" height="43" rx="7" fill="#e8f3ee" stroke="#8fb4a4"/>
+<text x="643" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#315e4e">Witness</text>
+<path d="M643 163V181" stroke="#7a8f9f" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="643" y="201" text-anchor="middle" font-size="14" font-weight="600">First check / hold</text>
+<path d="M32 215H768" stroke="#dce4eb"/>
+<text x="32" y="236" font-size="10.5" letter-spacing="0.65" fill="#52677a">NATIVE PYTORCH     ·     ENGLISH + KOREAN     ·     SOURCE REFERENCES</text>
+</g></svg>
