@@ -7,3 +7,5 @@
 research/joint_encoder/results/recovery-v3/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 research/joint_encoder/results/consensus-v4/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 research/joint_encoder/results/temporal-v5/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+research/joint_encoder/results/korean-v6/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+research/joint_encoder/results/stability-v7/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol

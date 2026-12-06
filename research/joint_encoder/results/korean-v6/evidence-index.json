@@ -1,0 +1,85 @@
+{
+  "zip_sha256": "4d5fe886f6c0bf26a4132493620ee5fe5352bfee5f18871ab39d6acc48c3f486",
+  "files": [
+    {
+      "path": "core-at-freeze.py",
+      "bytes": 4225,
+      "sha256": "095d5667badc4809bf5db13ae5f77dbb87d870753b8b1b83f0754fc889112c22"
+    },
+    {
+      "path": "distil/training.json",
+      "bytes": 668973,
+      "sha256": "977cc0f9b7e8471081aff80655db8f193a537930a0e8200d68e312e05f792b83"
+    },
+    {
+      "path": "distil-competitive-lock.json",
+      "bytes": 748,
+      "sha256": "c8b726efa1cbf5c19d2b2e413a4a90d0e42b984576c5e678a2ec6b51839a9f63"
+    },
+    {
+      "path": "driver-at-freeze.py",
+      "bytes": 11641,
+      "sha256": "511ff524e5c100ef232f078169ad83b3736771140ba7311f7d5dc82319202d2d"
+    },
+    {
+      "path": "final.json",
+      "bytes": 3734995,
+      "sha256": "4a5076fdd2cda737546e5187c697f3b304b363bc5ec3ffe3321d40fa328b7873"
+    },
+    {
+      "path": "hybrid17/training.json",
+      "bytes": 655954,
+      "sha256": "7bca3356fff186c026939ade5724345b620e4c9a7678ad30802db1df914420a3"
+    },
+    {
+      "path": "hybrid41/training.json",
+      "bytes": 655950,
+      "sha256": "a09ece90f6aaf9a686bb86dd58be97a4120be85eeb3cf5688cbf92c56dc599a3"
+    },
+    {
+      "path": "jamo17/training.json",
+      "bytes": 655951,
+      "sha256": "2a8fda60f793762dabb3fb7486312580b6c389a335bff903a87ab880f5552ee9"
+    },
+    {
+      "path": "koelectra/training.json",
+      "bytes": 668327,
+      "sha256": "d3ad774dc97c64e3aefb166bbc3ff1a33771788804f06462be7d0ee44f22017f"
+    },
+    {
+      "path": "koelectra-competitive-lock.json",
+      "bytes": 754,
+      "sha256": "5e8c8af9281a25c03b1a8e76c1301eec23028bb624c717241ad14cac53ce4a67"
+    },
+    {
+      "path": "plain17/training.json",
+      "bytes": 655950,
+      "sha256": "f45b83c8a89c6134efa00b5220b2d0042687d95842b59aa857f9aec111a2ac2e"
+    },
+    {
+      "path": "protocol.json",
+      "bytes": 5154,
+      "sha256": "d2863f0b9a03d872f5d8a42d60a27904ef564ae947a16c95fc0b04de4da327bd"
+    },
+    {
+      "path": "public-control-plan.json",
+      "bytes": 422,
+      "sha256": "57c208b68737a18f5994112a62f9f884c716349621412604d738fdbe2f51fa0a"
+    },
+    {
+      "path": "public-controls.json",
+      "bytes": 623598,
+      "sha256": "d045e94d577948cce9f7b9e45e1e317babb63b203cd11357832ea0ceeab6162a"
+    },
+    {
+      "path": "selection-lock.json",
+      "bytes": 21390,
+      "sha256": "e587bd3f54d6e9f542445221343a36ef431b62f874a647382fc1ee49f70662ce"
+    },
+    {
+      "path": "setup-failure-protocol.json",
+      "bytes": 5154,
+      "sha256": "c5331d1c916b5c37affed6c068b702cee0eb563633173210a7a89e8f9071fb07"
+    }
+  ]
+}

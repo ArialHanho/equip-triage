@@ -1,98 +1,103 @@
 **English** · [한국어](README.ko.md)
 
-# Equip Triage · Witness Span Attention
+# Equip Triage
 
-A small bilingual evidence reader for equipment logs and work notes. It separates **which current phrase to read** from **what that phrase means**, then checks the claim against the referenced telemetry channel. Two independently trained readers must agree on each candidate state. It returns a first check or `hold`, with the original source IDs.
+**A native PyTorch encoder for equipment logs and English or Korean work notes, alongside an offline CSV replay viewer.** For two registered checks, the joint encoder returns candidate states, a first check or hold, and the supporting log-row and memo-line IDs. The viewer reconstructs equipment/lot sequences and displays source records.
 
-This is a research prototype on authored synthetic English/Korean records. The task is a constrained two-candidate decision; field diagnosis and fault causation have not been demonstrated.
+[Joint encoder](#joint-log-and-memo-encoder) · [Log viewer](#csv-log-review) · [Run the memo model](#run-the-memo-model) · [Architecture](#transformer-architecture) · [Python API](docs/MEMO_MODEL.md) · [Evaluation archive](docs/EVALUATION.md)
 
-[Results](#measured-results) · [Run](#run-locally) · [Method](#how-it-works) · [Reproduce](research/joint_encoder/TEMPORAL_STUDY.md) · [Input/API](docs/JOINT_ENCODER.md)
+## Joint log and memo encoder
 
-## Measured results
+**Research preview.** Witness selects the current evidence span and classifies its local words. The English path is frozen; Korean experts add subcharacter composition and longer-clause context.
 
-Latest frozen v5 comparison: **two native BiGRU span readers, 292,234 total parameters**, with candidate-state consensus. Each language has 1,920 final packets and 1,440 gold holds. New-model thresholds use separate zero-error calibration; the previous ensemble keeps its old threshold. The empirical joint criterion passed.
-
-| Model | EN macro-F1 | KO macro-F1 | False releases EN / KO |
-|---|---:|---:|---:|
-| Witness temporal span · consensus | 1.0000 | 0.9426 | 0 / 0 |
-| Witness temporal span · average | 1.0000 | 0.9426 | 0 / 0 |
-| Strengthened character model, C=16 | 0.8548 | 0.8265 | 2 / 6 |
-| Strengthened character model, C=64 | 0.8624 | 0.8096 | 1 / 6 |
-| DistilBERT · development-F1 epoch selection | 1.0000 | 0.9963 | 0 / 0 |
-| Previous Witness operating ensemble | 0.7162 | 0.8284 | 14 / 9 |
-
-The final panel uses eight wording families absent from training, epoch selection and threshold calibration. Translations and counterfactual siblings stay together. Status vocabulary and the underlying synthetic mechanism are shared. A false release means returning a check when the gold action is `hold`; it does not measure a physical equipment release.
-
-[Full comparison, seeds, ablations and limitations](research/joint_encoder/TEMPORAL_STUDY.md) · [Machine-readable evidence](research/joint_encoder/results/temporal-v5/)
-
-## Run locally
-
-Python 3.11+ and PyTorch are sufficient for the bundled native reader. From the checkout:
+Run the bundled research checkpoint from the checkout on the synthetic examples.
 
 ```sh
 python -m pip install .
-python -m equip_triage.joint --model models/witness-span.pt --input examples/joint-observations.jsonl
+python -m equip_triage.joint --model models/witness-korean.pt --input examples/joint-observations.jsonl
 ```
+
+The cutoff selects available observations for each registered candidate. The current memo claim is composed with its channel log into continuing, cleared or unknown. Freshness, unique channel binding and latest-source selection are explicit domain priors; gaps and conflicts independently veto a release. [Schema / API](docs/JOINT_ENCODER.md) · [Model card](docs/STABILITY_MODEL_CARD.md)
+
+![Observed script selects Korean experts or the frozen English path, followed by shared evidence conditions.](docs/assets/witness-korean-overview-en.svg)
+
+[Editable architecture · English / Korean](docs/assets/witness-korean.drawio)
+
+### Inside the joint encoder
+
+![Korean span reader: raw and jamo word composition, context selection and local value classification.](docs/assets/witness-korean-detail-en.svg)
+
+The Korean reader combines raw/NFD-jamo word CNNs, a BiGRU and gated self-attention. Context selects contiguous 1–4-word spans; the local value classifier reads those words. Original offsets are retained, with no gold span at inference. Expert state probabilities are pooled in log space after averaging late checkpoints within each seed. [Implementation](equip_triage/joint/korean.py) · [Editable layer detail](docs/assets/witness-korean.drawio)
+
+The model has 792,088 parameters and keeps the English path and 0.7 threshold frozen. Measurements on the same inputs are below.
+
+| Model | EN F1 | KO F1 | False releases EN / KO |
+|---|---:|---:|---:|
+| Witness · late mean + log pool | 1.0000 | 0.9880 | 0 / 0 |
+| Multilingual DistilBERT | 1.0000 | 0.9827 | 0 / 5 |
+| KoELECTRA-small v3 | 1.0000 | 1.0000 | 0 / 0 |
+| Qwen2.5-0.5B · zero-shot | 0.2170 | 0.1813 | 0 / 0 |
+| Character claim model C=64 | 0.8613 | 0.9595 | 1 / 0 |
+| Frozen Witness v5 | 1.0000 | 0.8913 | 0 / 0 |
+
+Korean: eight new authored wording families. English: the reused v5 retention grammar. Each cohort has 1,920 packets and 1,440 gold holds. Qwen is a fixed-prompt zero-shot control; other newly fitted readers are supervised. Vocabulary and synthetic mechanism recur. These results do not establish field transfer or absence of overfitting. The paired-family interval does not yet establish statistical superiority over DistilBERT. [Methods, papers and complete comparisons](research/joint_encoder/STABILITY_STUDY.md) · [Original joint-v1 pilot](research/joint_encoder/REPORT.md)
+
+## CSV log review
+
+Run on Python 3.11 or newer. The viewer needs no third-party dependencies.
+
+```sh
+python app.py --serve
+```
+
+Open the [local viewer](http://127.0.0.1:8765/) and select `SIM-A / LOT-001` to see missing sequence 6 and conflicting records at sequence 7. The columns are `equipment,lot,sequence,time,code,memo`. The [sample CSV](examples/events.csv) runs by default. Use `python app.py --input path/to/events.csv --serve` for another file or `python app.py --json` for machine-readable output.
+
+The CSV viewer uses its existing replay and keyword rules. The joint API accepts cutoff-aware JSONL with source availability, registered candidates and channel readings. The original memo-only API below accepts a registry and two note lines. Each entry point has its own input contract.
+
+## Run the memo model
+
+In an activated Python 3.11+ environment, install and run from the checkout:
+
+```sh
+python -m pip install .
+python -m equip_triage predict --model models/memo-demo.pt --input examples/memo-input.jsonl
+```
+
+The [demo checkpoint](models/memo-demo.pt) is a smoke test trained on 72 synthetic records. The five example decisions are `data`, `data`, `hold`, `hold`, `hold`. [Checksum](models/SHA256SUMS)
+
+```sh
+python -m equip_triage train --data examples/memo-train.jsonl --out artifacts/memo.pt
+```
+
+This command retrains from random initialization. Performance on real equipment is unverified.
+
+## Transformer architecture
+
+![Two token lanes rise through embeddings and two shared-weight encoder layers. The training and saved-inference panels show the same network.](docs/assets/memo-transformer-en.svg)
+
+Each memo line gets its own bidirectional context. The encoder implements Q/K/V projections, padding-masked attention, two residual additions, layer normalization and a GELU feed-forward layer in PyTorch. The task-specific readout builds one query per registered check. It restricts that query to the matched line’s memo tokens and uses one shared head to predict three states. The final count and confidence check are deterministic. The diagram’s two panels show supervised state training and inference with the resulting checkpoint. [Editable draw.io source, English and Korean pages](docs/assets/memo-transformer.drawio) · [Model code](equip_triage/model.py) · [BERT Figure 1, visual reference](https://aclanthology.org/N19-1423.pdf#page=3)
 
 ```python
 import json
 from pathlib import Path
-from equip_triage.joint import load_model, predict
+from equip_triage import load_checkpoint, predict
 
-model, threshold = load_model("models/witness-span.pt")
-packet = json.loads(Path("examples/joint-observations.jsonl").read_text(encoding="utf-8").splitlines()[0])
-answer = predict(model, packet, threshold)
-print(answer["action"], answer["candidates"][0]["evidence"])
+model = load_checkpoint("models/memo-demo.pt")
+packet = json.loads(Path("examples/memo-input.jsonl").read_text(encoding="utf-8").splitlines()[0])
+logits, attention = model(model.encode([packet]), return_attention=True)
+print(predict(model, packet)["action"])  # data
 ```
 
-The four packets are interface examples, not an evaluation set. The checkpoint contains the development-selected threshold. [Weights and checksums](models/SHA256SUMS) · [Model card](docs/WITNESS_MODEL_CARD.md)
+[API, tensor shapes, checkpoint format and custom training data](docs/MEMO_MODEL.md)
 
-## How it works
+### Inside one encoder layer
 
-```mermaid
-flowchart LR
-    N[Current memo] --> C[UTF-8 word CNN]
-    C --> X[Transformer or BiGRU context]
-    X --> S[Score contiguous 1–4-word spans]
-    C --> V[Local span value classifier]
-    S --> P[Claim probability]
-    V --> P
-    L[Latest eligible channel log] --> A[Claim and observation agreement]
-    P --> A
-    A --> G[Reader consensus, source guard and threshold]
-    G --> O[First check or hold + source IDs]
-```
+![Left: self-attention and the GELU feed-forward network, with two residual additions and two layer norms. Right: packed QKV, key padding, softmax, value mixing and output projection.](docs/assets/memo-encoder-en.svg)
 
-The contextual branch selects a phrase. The value branch classifies its local words, limiting contamination from an older reading elsewhere in the sentence. Word composition preserves multiword negation without a fixed status dictionary. Both context variants are trained from random initialization.
+The dashed paths carry the unchanged inputs to the two residual additions. Layer normalization follows each addition. On the right, one projection maps each 32-dimensional token vector to 96 values before splitting into Q, K and V, each with four 8-dimensional heads. The mask removes padded **keys** before softmax; it does not block future positions. The two memo lines use the same encoder weights but attend within their own lines.
 
-Source freshness, unique channel binding (`port A`, `B 채널`), latest-row selection and agreement are explicit domain priors. They are shared by the new character, neural and pretrained comparisons. Source IDs are provenance records, not causal explanations. The previous operating ensemble is also scored unchanged.
+[Encoder code](equip_triage/model.py#L39-L65) · [Editable draw.io source, English and Korean](docs/assets/memo-encoder.drawio) · [Design reference: Transformer paper, Figures 1–2](https://arxiv.org/pdf/1706.03762#page=3)
 
-The bundled readers disable channel-distance embeddings and train on varied current/previous clause compositions. Training uses authored current-claim and span labels, modifier/word-order augmentation, AdamW, warmup, cosine decay and gradient clipping. An R-Drop-inspired symmetric consistency term compares two dropout passes. We publish the no-consistency control; its contribution must be assessed from those results. The pretrained comparator is actual fine-tuned multilingual DistilBERT, not a simulated score.
+## Evaluation archive
 
-## Research and reproduction
-
-Install the comparison dependencies and freeze the generated data before fitting:
-
-```sh
-python -m pip install '.[research]'
-python -m research.joint_encoder.temporal_study freeze
-python -m research.joint_encoder.temporal_study fit --arm native17
-python -m research.joint_encoder.temporal_study fit --arm native41
-```
-
-[Full command sequence and pinned public model](research/joint_encoder/TEMPORAL_STUDY.md). Threshold calibration and epoch selection use distinct development wording families. The final set is scored only after the candidate/threshold lock is saved. Empirical error caps do not guarantee a population risk bound or absence of overfitting.
-
-The design draws on [SpanBERT](https://aclanthology.org/2020.tacl-1.5/) for span representation and [R-Drop](https://arxiv.org/abs/2106.14448) for dropout consistency. This implementation uses supervised span selection rather than SpanBERT pretraining. The ensemble also draws on [Deep Ensembles](https://proceedings.neurips.cc/paper_files/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html). Its threshold policy is not a reproduction of [SelectiveNet](https://proceedings.mlr.press/v97/geifman19a.html). The combination is a project-specific research design; no general benchmark or academic novelty claim is made.
-
-## Other entry points
-
-The existing offline CSV viewer and memo-only model remain available:
-
-```sh
-python app.py --serve
-python -m equip_triage predict --model models/memo-demo.pt --input examples/memo-input.jsonl
-```
-
-The CSV viewer uses six-column replay records; the joint reader needs the cutoff-aware registered-channel schema. [Memo API](docs/MEMO_MODEL.md) · [Original joint-v1 pilot](research/joint_encoder/REPORT.md) · [Earlier Witness experiments, including failures](research/joint_encoder/WITNESS_STUDY.md) · [Evaluation archive](docs/EVALUATION.md)
-
-Licensed under [MIT](LICENSE). Public model weights retain their upstream license and are not bundled.
+The supplied demo verifies the execution path, not accuracy on unseen workplace text. [Archived evaluations](docs/EVALUATION.md) preserve results, controls, and the exact source snapshot. [MIT licensed](LICENSE).

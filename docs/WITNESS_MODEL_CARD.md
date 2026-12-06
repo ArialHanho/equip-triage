@@ -1,20 +1,18 @@
-# Witness temporal span model card
+# Witness stable Korean expert model card
 
-Checkpoint: `models/witness-span.pt` · format `equip-triage/joint-consensus-v1` · SHA-256 `923abec70003b48782c4b810575bb7385a88f6aa316688bc074faa14c0320988`.
+`models/witness-span.pt` · format `equip-triage/script-expert-v1` with Korean `joint-logpool-v1` · 792,088 parameters · SHA-256 `a3f8feab4e9186841bfa0679063e63cc8337787ad73e79a560c8b063167e64d9`.
 
-Two native, independently trained 146,117-parameter BiGRU span readers; 292,234 registered parameters in total. The channel-distance embedding weights are zero. Context selects a one-to-four-word span and a local classifier interprets its value. The two readers must agree on each candidate state; otherwise that state becomes unknown. Source eligibility, channel binding and claim/log agreement are explicit priors. Threshold: 0.7.
+English uses frozen Witness v5. Hangul-containing selected notes use two Korean hybrid readers, averaged over epochs 2/3/4 within each seed and pooled through equal normalized log probabilities. The threshold is 0.7. Mixed-script notes use the Korean pool. `readers_agree` is a diagnostic, not a unanimity requirement in this version. The source/channel/log-agreement priors remain explicit; source IDs and agreement are not causal fault explanations.
 
-| Model | EN macro-F1 | KO macro-F1 | False releases EN / KO |
-|---|---:|---:|---:|
-| Witness temporal span · consensus | 1.0000 | 0.9426 | 0 / 0 |
-| Witness temporal span · average | 1.0000 | 0.9426 | 0 / 0 |
-| Strengthened character model, C=16 | 0.8548 | 0.8265 | 2 / 6 |
-| Strengthened character model, C=64 | 0.8624 | 0.8096 | 1 / 6 |
-| DistilBERT · development-F1 epoch selection | 1.0000 | 0.9963 | 0 / 0 |
-| Previous Witness operating ensemble | 0.7162 | 0.8284 | 14 / 9 |
+| Model | EN F1 | KO F1 | False releases EN / KO | Regime |
+|---|---:|---:|---:|---|
+| Witness · late mean + log pool | 1.0000 | 0.9880 | 0 / 0 | supervised |
+| Multilingual DistilBERT | 1.0000 | 0.9827 | 0 / 5 | supervised |
+| KoELECTRA-small v3 | 1.0000 | 1.0000 | 0 / 0 | supervised |
+| Qwen2.5-0.5B · zero-shot | 0.2170 | 0.1813 | 0 / 0 | fixed-prompt zero-shot |
+| Character claim model C=64 | 0.8613 | 0.9595 | 1 / 0 | supervised |
+| Frozen Witness v5 | 1.0000 | 0.8913 | 0 / 0 | frozen previous model |
 
-The observed joint criterion passed on the latest authored synthetic panel: eight held-out wording families, 1,920 packets and 1,440 gold holds per language. This is not a field result or a guarantee of future errors. Training uses extra authored current-claim/span labels and a closed shared status/temporal vocabulary. The selected checkpoint and threshold were fixed before final scoring. [Full methods, unsuccessful intermediate work and limitations](../research/joint_encoder/TEMPORAL_STUDY.md).
+Korean: eight fresh authored wording families, 1,920 packets / 1,440 gold holds. English: reused v5 retention grammar. English prediction equality: True; zero observed false releases: True; observed Korean F1 win over DistilBERT: True; Korean family interval pass: False. KoELECTRA remains a stronger local reference where the table shows it. This is a finite synthetic result, not a field or no-overfitting guarantee.
 
-Use for offline research on the registered two-candidate, A/B channel schema with full observation/availability timestamps and notes up to 160 UTF-8 bytes. Output is a first check or hold, candidate states, source IDs, witness distributions and `readers_agree`. Agreement describes reader predictions, not truth or a causal explanation. No live equipment command is sent by this model.
-
-`models/witness-span-average.pt` is a separate mean-probability control with its own calibrated threshold. `models/witness-v3-single.pt` and `models/witness-v2-ensemble.pt` preserve historical candidates. The packaged native readers need PyTorch only. Public pretrained weights are not bundled; their upstream license applies. Native code, synthetic data and native weights use the repository MIT license.
+For offline research on the declared two-candidate A/B schema with cutoff/availability fields and notes up to 160 UTF-8 bytes. Extra claim/span labels supervise training and are outside inference. The local pretrained/LLM comparators have different sizes and supervision. Public pretrained weights are not bundled. [Methods and limits](../research/joint_encoder/STABILITY_STUDY.md) · [Checksums](../models/SHA256SUMS).

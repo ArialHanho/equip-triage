@@ -1,12 +1,36 @@
 # Joint log and memo API
 
-## Current Witness span reader
+## Korean context expert
 
-The bundled `models/witness-span.pt` uses the `equip-triage/joint-consensus-v1`
+`models/witness-korean.pt` uses `equip-triage/script-expert-v1`. It embeds a frozen
+English v5 checkpoint and a Korean state-probability pool. Load it through the same
+`load_model` / `predict` API. The selected current memo's observed Hangul script
+chooses the Korean path; other notes use the unchanged English path. Mixed notes
+containing Hangul use the Korean expert. The global threshold stays 0.7.
+
+The current Korean pool averages checkpoints 2/3/4 within each seed, then combines
+expert state probabilities in normalized log space. `readers_agree` reports a
+vote diagnostic; it is not a unanimity requirement in this log-pool version.
+
+The Korean word encoder combines raw UTF-8 and NFD-decomposed jamo CNN features
+while retaining original character offsets. A gated self-attention refinement
+follows the BiGRU context. It selects spans and interprets local word values with
+the same tensor/output contract below. There is no inference-time status lexicon
+or gold language label. Source guards and channel binding are explicit priors.
+
+See the [Korean expert card](STABILITY_MODEL_CARD.md) and
+[new local comparison](../research/joint_encoder/STABILITY_STUDY.md) for qualification,
+data splits, baselines and limitations. The promoted default, when qualification
+passes, is also available at `models/witness-span.pt`; v5 remains preserved as
+`models/witness-v5-frozen.pt`.
+
+## V5 Witness span reader
+
+The preserved `models/witness-v5-frozen.pt` uses the `equip-triage/joint-consensus-v1`
 checkpoint format with two native `equip-triage/reader-v1` members. It loads through
 `load_model` and uses the same input window, source guards,
 JSONL CLI and `predict` interface described below. See the
-[model card](WITNESS_MODEL_CARD.md) and [current study](../research/joint_encoder/TEMPORAL_STUDY.md).
+[model card](WITNESS_V5_MODEL_CARD.md) and [v5 study](../research/joint_encoder/TEMPORAL_STUDY.md).
 
 The reader composes UTF-8 words, scores contiguous one-to-four-word spans with a
 Transformer or BiGRU context, and interprets their local contents. It receives no
@@ -31,7 +55,7 @@ state votes agree; disagreement becomes unknown. `predict` returns the boolean
 interpretation is true. The separately bundled average control omits this veto.
 
 ```sh
-python -m equip_triage.joint --model models/witness-span.pt --input examples/joint-observations.jsonl
+python -m equip_triage.joint --model models/witness-v5-frozen.pt --input examples/joint-observations.jsonl
 ```
 
 ## Historical joint-v1 and word-attention variants

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="700" viewBox="0 0 800 700" role="img" aria-labelledby="title">
+<title id="title">Inside the Korean span reader</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#52677a"/></marker></defs>
+<rect width="800" height="700" fill="#fff"/>
+<text x="400" y="38" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="24" font-weight="600" fill="#203243">Inside the Korean span reader</text>
+<polyline points="400,145 400,165 193,165 193,185" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="400,145 400,165 607,165 607,185" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="193,265 193,285 350,285 350,310" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="607,265 607,285 450,285 450,310" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="350,380 350,412 203,412 203,445" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="450,380 450,412 607,412 607,445" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="203,535 203,590" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="378,627 442,627" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="607,535 607,590" fill="none" stroke="#52677a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="75" width="400" height="70" rx="7" fill="#f5f7fa" stroke="#52677a" stroke-width="2"/>
+<text x="400.0" y="105" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">Observed words · raw offsets</text>
+<text x="400.0" y="131" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">No gold span supplied at inference</text>
+<rect x="28" y="185" width="330" height="80" rx="7" fill="#eaf3fb" stroke="#44789d" stroke-width="2"/>
+<text x="193.0" y="215" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">Raw UTF-8 CNN</text>
+<text x="193.0" y="241" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">Byte embedding · kernels 3/5 · pooling</text>
+<rect x="442" y="185" width="330" height="80" rx="7" fill="#eee8f6" stroke="#8064a2" stroke-width="2"/>
+<text x="607.0" y="215" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">NFD jamo UTF-8 CNN</text>
+<text x="607.0" y="241" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">Decompose inside words · keep offsets</text>
+<rect x="200" y="310" width="400" height="70" rx="7" fill="#e8f3ee" stroke="#48796a" stroke-width="2"/>
+<text x="400.0" y="340" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">Gated residual + LayerNorm</text>
+<text x="400.0" y="366" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">Word width 64 · channel distances zero</text>
+<rect x="28" y="445" width="350" height="90" rx="7" fill="#eee8f6" stroke="#8064a2" stroke-width="2"/>
+<text x="203.0" y="475" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">BiGRU + gated attention</text>
+<text x="203.0" y="501" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">2 GRU layers · 4-head Pre-LN refinement</text>
+<rect x="442" y="445" width="330" height="90" rx="7" fill="#eaf3fb" stroke="#44789d" stroke-width="2"/>
+<text x="607.0" y="475" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">Local word-value classifier</text>
+<text x="607.0" y="501" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">1–4 span words · no contextual values</text>
+<rect x="28" y="590" width="350" height="75" rx="7" fill="#eee8f6" stroke="#8064a2" stroke-width="2"/>
+<text x="203.0" y="620" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">Span endpoints + length score</text>
+<text x="203.0" y="646" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">Softmax over spans + null</text>
+<rect x="442" y="590" width="330" height="75" rx="7" fill="#e8f3ee" stroke="#48796a" stroke-width="2"/>
+<text x="607.0" y="620" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="20" font-weight="600" fill="#203243">Current claim probability</text>
+<text x="607.0" y="646" text-anchor="middle" font-family="Noto Sans CJK KR,Arial,sans-serif" font-size="15" fill="#52677a">Above / within / unknown</text>
+</svg>

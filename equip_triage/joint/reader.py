@@ -33,6 +33,9 @@ class WordFeatures(nn.Module):
         self.project=nn.Linear(2*width,width)
         self.norm=nn.LayerNorm(width)
 
+    def word_code(self,word):
+        return [1,*(b+2 for b in word.encode('utf-8'))]
+
     def forward(self,texts):
         device=self.token.weight.device; lexicon={'':0}; seqs=[]; offsets=[]
         for text in texts:
@@ -41,7 +44,7 @@ class WordFeatures(nn.Module):
             matches=list(WORDS.finditer(text))
             seqs.append([0]+[lexicon.setdefault(m.group().casefold(),len(lexicon)) for m in matches])
             offsets.append([(-1,-1)]+[(m.start(),m.end()) for m in matches])
-        enc=[[1,*(b+2 for b in word.encode('utf-8'))] for word in lexicon]
+        enc=[self.word_code(word) for word in lexicon]
         n=max(map(len,enc)); ids=torch.tensor([s+[0]*(n-len(s)) for s in enc],device=device)
         emb=self.token(ids).transpose(1,2)
         local=[F.gelu(c(emb)).masked_fill(ids.eq(0)[:,None],-torch.inf).amax(-1) for c in self.conv]
@@ -131,6 +134,10 @@ class PublicReader(nn.Module):
 
 
 def make_reader(spec,assets=None,initialize_public=True):
+    if spec['kind'].startswith('korean_'):
+        from .korean import KoreanSpanReader
+        return KoreanSpanReader(spec.get('width',64),spec.get('dropout',.1),
+                                jamo='jamo' in spec['kind'],refine='hybrid' in spec['kind'])
     if spec['kind']=='distilmbert':
         return PublicReader(assets,initialize_public,spec.get('dropout',.1))
     return SpanReader(spec.get('width',64),spec.get('dropout',.1),

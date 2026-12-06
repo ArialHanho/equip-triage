@@ -23,6 +23,9 @@ def route(states, domains, confidence, threshold, issues):
 def load_model(path, device="cpu"):
     path = Path(path)
     obj = torch.load(path, map_location="cpu", weights_only=True)
+    if obj.get('format')=='equip-triage/script-expert-v1':
+        from .korean import native_from_object
+        return native_from_object(obj).to(device).eval(),obj['threshold']
     from .reader import READER_VERSION, ReaderEvidence, make_reader
     if obj.get("format") == READER_VERSION:
         reader = make_reader(obj['reader_spec'], path.parent/'public-tokenizer', initialize_public=False)
