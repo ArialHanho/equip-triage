@@ -34,11 +34,11 @@ def main():
  # Keep the first v6 archive when publication is repeated after v7 promotion.
  if not Path('models/witness-korean-v6.pt').exists():
   shutil.copyfile('models/witness-korean.pt','models/witness-korean-v6.pt')
- shutil.copyfile(checkpoint,'models/witness-korean.pt')
  promoted=safe and improved
- if promoted:shutil.copyfile(checkpoint,'models/witness-span.pt')
+ if promoted:
+  shutil.copyfile(checkpoint,'models/witness-korean.pt')
  if not Path('docs/KOREAN_V6_MODEL_CARD.md').exists():
-  old_card=Path('docs/KOREAN_EXPERT_CARD.md').read_text(encoding='utf-8')
+  old_card=Path('docs/KOREAN_EXPERT_CARD.md' if Path('docs/KOREAN_EXPERT_CARD.md').exists() else 'docs/STABILITY_MODEL_CARD.md').read_text(encoding='utf-8')
   Path('docs/KOREAN_V6_MODEL_CARD.md').write_text(old_card.replace('models/witness-korean.pt','models/witness-korean-v6.pt'),encoding='utf-8')
  Path('models/SHA256SUMS').write_text('\n'.join(f'{sha(f)}  {f.name}' for f in sorted(Path('models').glob('*.pt')))+'\n',encoding='utf-8')
  dst=Path('research/joint_encoder/results/stability-v7');dst.mkdir(parents=True,exist_ok=True);index=[]
@@ -51,6 +51,9 @@ def main():
               zero_false_releases=safe,observed_korean_win_over_distilbert=won,ko_interval_pass_over_distilbert=ko_ci['interval_pass'],promoted=promoted,
               scope='Fresh authored Korean wording; reused English V5 retention grammar',metrics={n:language_summary(v) for n,v in metrics.items()},comparisons=result['comparisons'])
  write(dst/'summary.json',summary)
+ if not promoted:
+  print(json.dumps(summary),flush=True)
+  return
  short=table(metrics,['log_late','distil','koelectra','qwen_zero_shot','char64','v5'],True)
  diagrams();update_readmes(short,params,retained,safe,won)
  for filename in ('README.md','README.ko.md'):
@@ -149,8 +152,7 @@ Korean: eight fresh authored wording families, 1,920 packets / 1,440 gold holds.
 
 For offline research on the declared two-candidate A/B schema with cutoff/availability fields and notes up to 160 UTF-8 bytes. Extra claim/span labels supervise training and are outside inference. The local pretrained/LLM comparators have different sizes and supervision. Public pretrained weights are not bundled. [Methods and limits](../research/joint_encoder/STABILITY_STUDY.md) · [Checksums](../models/SHA256SUMS).
 '''
- Path('docs/STABILITY_MODEL_CARD.md').write_text(card,encoding='utf-8');Path('docs/KOREAN_EXPERT_CARD.md').write_text(card,encoding='utf-8')
- if promoted:Path('docs/WITNESS_MODEL_CARD.md').write_text(card.replace('models/witness-korean.pt','models/witness-span.pt'),encoding='utf-8')
+ Path('docs/STABILITY_MODEL_CARD.md').write_text(card,encoding='utf-8')
  print(json.dumps({k:summary[k] for k in ('parameters','english_retained','zero_false_releases','observed_korean_win_over_distilbert','ko_interval_pass_over_distilbert','promoted')}),flush=True)
 
 if __name__=='__main__':main()

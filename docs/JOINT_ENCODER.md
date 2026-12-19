@@ -20,8 +20,8 @@ or gold language label. Source guards and channel binding are explicit priors.
 
 See the [Korean expert card](STABILITY_MODEL_CARD.md) and
 [new local comparison](../research/joint_encoder/STABILITY_STUDY.md) for qualification,
-data splits, baselines and limitations. The promoted default, when qualification
-passes, is also available at `models/witness-span.pt`; v5 remains preserved as
+data splits, baselines and limitations. The current checkpoint is
+`models/witness-korean.pt`. The frozen v5 baseline remains available at
 `models/witness-v5-frozen.pt`.
 
 ## V5 Witness span reader
